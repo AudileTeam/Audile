@@ -1,10 +1,10 @@
-<b>Audile</b> é unha aplicación de código aberto para identificar música que está a soar preto de ti de xeito rápido e preciso.
+<b>Audile</b> é unha aplicación de código aberto para identificar de xeito rápido e preciso a música que está a soar preto de ti.
 A app integra AudD, ACRCloud e Shazam para identificar cancións, e usa Odesli para recibir a información adicional coas ligazóns ás plataformas de música.
 
 <b>Características:</b>
 
-<b>Identificación</b> - Audile permite identificar a canción cun só clic. A app gardará a gravación se non tes conexión a internet, e intentará a identificación cando a recuperes. Podes establecer nas preferencias o comportamento predeterminado para cando non poida facer a identificación (sen internet, sen concordancias, outros fallos).
+<b>Identificación</b> - Audile permite identificar a canción cun só clic. A app pode gravar desde o micrófono ou do audio reproducido, incluíndo auriculares. Pode gardar a gravación se non tes conexión a internet, e intentará a identificación cando a recuperes.
+<b>Identificación automática</b> - a app pode executarse en segundo plano en intervalos e notifícache cada identificación realizada. Só dispoñible a través do micrófono.
 <b>Uso en segundo plano</b> - Usa a aplicación facilmente desde a barra de notificacións, widget na pantalla de inicio, botón flotante, ou tesela nos axustes rápidos. Xestiona o proceso de identificación e obtén información sobre a canción sen ter que iniciar a app.
-<b>Sobre a canción</b> - No caso dunha identificación positiva, proporciónase información sobre a canción como o nome, artista, álbum, ano, arte da portada, letras e ligazóns á canción nos servizos máis populares de música.
-<b>Biblioteca</b> - Todas as cancións recoñecidas gárdanse na biblioteca da aplicación. Podes filtrar a lista de cancións, crear unha colección de favoritas, buscar cancións ou eliminalas.
-<b>Preferencias</b> - A app ten varias opcións para personalizar o seu comportamento e aparencia, pódelas atopar na pantalla de axustes.
+<b>Info sobre a canción</b> - Despois da identificación, a app busca a letra e ligazóns nos servizos de música en internet. As cancións identificadas quedan na biblioteca, onde podes buscalas ou marcalas como favoritas.
+<b>Preferencias e copia de apoio</b> - Pódense gardar os datos e recuperalos, a lista de cancións pódese exportar nun ficheiro CSV. A app ten varias opcións para personalizar o seu comportamento e aparencia.
