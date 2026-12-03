@@ -19,6 +19,7 @@ androidxEspresso = "3.7.0"
 androidxGlance = "1.2.0"
 androidxLifecycle = "2.11.1"
 androidxNavigation3 = "1.2.2"
+androidxNavigationEvent = "1.2.0"
 androidxWindowManager = "1.5.1"
 androidxWork = "2.12.0"
 autoService = "1.1.1"
@@ -94,6 +95,9 @@ androidx-media3-muxer = { module = "androidx.media3:media3-muxer", version.ref =
 androidx-media3-transformer = { module = "androidx.media3:media3-transformer", version.ref = "media3" }
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "androidxNavigation3" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "androidxNavigation3" }
+androidx-navigationevent = { module = "androidx.navigationevent:navigationevent", version.ref = "androidxNavigationEvent" }
+androidx-navigationevent-android = { module = "androidx.navigationevent:navigationevent-android", version.ref = "androidxNavigationEvent" }
+androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "androidxNavigationEvent" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "androidxLifecycle" }
 androidx-room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
