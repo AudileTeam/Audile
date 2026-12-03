@@ -31,6 +31,7 @@
     <!-- General use -->
     <string name="nav_back">Назад</string>
     <string name="nav_forward">Вперед</string>
+    <string name="scroll_to_top">Прокрутить вверх</string>
     <string name="loading">Загрузка</string>
     <string name="apply">Применить</string>
     <string name="applied">Применено</string>

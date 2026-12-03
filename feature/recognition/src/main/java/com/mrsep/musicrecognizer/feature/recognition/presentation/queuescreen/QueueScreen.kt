@@ -29,7 +29,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrsep.musicrecognizer.core.ui.components.LoadingStub
+import com.mrsep.musicrecognizer.core.ui.components.ScrollToTopFloatingActionButton
 import com.mrsep.musicrecognizer.core.ui.components.rememberMultiSelectionState
+import com.mrsep.musicrecognizer.core.ui.components.rememberScrollToTopNestedScrollConnection
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.PlayerStatusUi
 
 @Composable
@@ -98,12 +100,16 @@ internal fun QueueScreen(
                     scrollBehavior = topBarBehaviour,
                 )
                 var pausePopupHeight by remember { mutableStateOf(0.dp) }
+                val lazyListState = rememberLazyListState()
+                val lazyGridState = rememberLazyGridState()
+                val scrollToTopConnection = rememberScrollToTopNestedScrollConnection()
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .clipToBounds(),
+                        .clipToBounds()
+                        .nestedScroll(scrollToTopConnection),
                 ) {
                     AnimatedContent(
                         targetState = uiState.useGridLayout,
@@ -111,7 +117,7 @@ internal fun QueueScreen(
                     ) { useGrid ->
                         if (useGrid) {
                             RecognitionLazyGrid(
-                                lazyGridState = rememberLazyGridState(),
+                                lazyGridState = lazyGridState,
                                 recognitionList = uiState.recognitionList,
                                 showCreationDate = uiState.showCreationDate,
                                 multiSelectionState = multiSelectionState,
@@ -130,7 +136,7 @@ internal fun QueueScreen(
                             )
                         } else {
                             RecognitionLazyColumn(
-                                lazyListState = rememberLazyListState(),
+                                lazyListState = lazyListState,
                                 recognitionList = uiState.recognitionList,
                                 showCreationDate = uiState.showCreationDate,
                                 multiSelectionState = multiSelectionState,
@@ -160,6 +166,17 @@ internal fun QueueScreen(
                                 .fillMaxSize()
                         )
                     }
+
+                    ScrollToTopFloatingActionButton(
+                        scrollConnection = scrollToTopConnection,
+                        lazyListState = lazyListState,
+                        lazyGridState = lazyGridState,
+                        useGridLayout = uiState.useGridLayout,
+                        onScrolledToStart = { topBarBehaviour.state.contentOffset = 0f },
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(bottom = pausePopupHeight),
+                    )
 
                     val slideSpec = tween<IntOffset>(250, easing = FastOutSlowInEasing)
                     val fadeSpec = tween<Float>(200, easing = FastOutSlowInEasing)

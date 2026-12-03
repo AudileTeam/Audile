@@ -11,12 +11,15 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
 import com.mrsep.musicrecognizer.core.ui.components.LoadingStub
+import com.mrsep.musicrecognizer.core.ui.components.ScrollToTopFloatingActionButton
 import com.mrsep.musicrecognizer.core.ui.components.rememberMultiSelectionState
+import com.mrsep.musicrecognizer.core.ui.components.rememberScrollToTopNestedScrollConnection
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,9 +75,15 @@ internal fun LibraryScreen(
                 onSetAllViewed = viewModel::setAllViewed,
                 scrollBehavior = topBarBehaviour
             )
+            val lazyGridState = rememberLazyGridState()
+            val lazyListState = rememberLazyListState()
+            val scrollToTopConnection = rememberScrollToTopNestedScrollConnection()
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .nestedScroll(scrollToTopConnection)
+                    .clipToBounds()
+                    .fillMaxSize()
             ) {
                 var newFilterApplied by rememberSaveable { mutableStateOf(false) }
                 AnimatedContent(
@@ -82,7 +91,6 @@ internal fun LibraryScreen(
                     label = "Layout"
                 ) { useGrid ->
                     if (useGrid) {
-                        val lazyGridState = rememberLazyGridState()
                         TrackLazyGrid(
                             trackList = uiState.trackList,
                             onTrackClick = onNavigateToTrack,
@@ -101,7 +109,6 @@ internal fun LibraryScreen(
                             }
                         }
                     } else {
-                        val lazyListState = rememberLazyListState()
                         TrackLazyColumn(
                             trackList = uiState.trackList,
                             onTrackClick = onNavigateToTrack,
@@ -144,6 +151,15 @@ internal fun LibraryScreen(
                             .fillMaxSize()
                     )
                 }
+
+                ScrollToTopFloatingActionButton(
+                    scrollConnection = scrollToTopConnection,
+                    lazyListState = lazyListState,
+                    lazyGridState = lazyGridState,
+                    useGridLayout = uiState.useGridLayout,
+                    onScrolledToStart = { topBarBehaviour.state.contentOffset = 0f },
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                )
 
                 val filterSheetState = rememberBottomSheetState(
                     initialValue = SheetValue.Hidden,
