@@ -602,7 +602,7 @@ private sealed interface BarContent {
         }
 }
 
-private val BarHeight = 68.dp
+internal val BarHeight = 68.dp
 private val BarMaxWidth = 560.dp
 
 private val BarStartPadding = 8.dp

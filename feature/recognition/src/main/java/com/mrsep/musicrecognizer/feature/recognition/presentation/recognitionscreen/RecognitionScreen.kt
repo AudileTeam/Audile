@@ -458,10 +458,12 @@ internal fun RecognitionScreen(
             }
         }
         Box(
+            contentAlignment = Alignment.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .height(BarHeight),
         ) {
             val running = autoRecognitionState.running
             // The open bar already says why recognition is waiting.
@@ -472,7 +474,7 @@ internal fun RecognitionScreen(
                 exit = exitTransitionBottomPopup,
                 modifier = Modifier.align(Alignment.Center),
             ) {
-                OfflineModePopup()
+                OfflineModePopup(Modifier.sizeIn(maxWidth = 220.dp, maxHeight = BarHeight))
             }
             AnimatedVisibility(
                 visible = recognizeStatus == RecognitionStatus.Ready,
@@ -530,9 +532,9 @@ private val enterTransitionBottomPopup = fadeIn(
 )
 
 private val exitTransitionBottomPopup = fadeOut(
-    animationSpec = tween(durationMillis = animationDurationButton / 2)
+    tween(durationMillis = 60)
 ) + scaleOut(
-    animationSpec = tween(durationMillis = animationDurationButton / 2),
+    tween(durationMillis = 60),
     targetScale = 0.2f
 )
 

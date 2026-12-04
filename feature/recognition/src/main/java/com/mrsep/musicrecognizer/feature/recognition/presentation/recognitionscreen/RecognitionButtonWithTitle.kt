@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 
@@ -40,33 +41,33 @@ internal fun RecognitionButtonWithTitle(
             transitionSpec = {
                 (slideIntoContainer(
                     towards = AnimatedContentTransitionScope.SlideDirection.Up,
-                    animationSpec = tween(durationMillis = 350)
+                    animationSpec = tween(durationMillis = 300)
                 ) + fadeIn(
-                    animationSpec = tween(durationMillis = 300, easing = EaseOut)
+                    animationSpec = tween(durationMillis = 250, easing = EaseOut)
                 )).togetherWith(
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Up,
-                        animationSpec = tween(durationMillis = 350)
+                        animationSpec = tween(durationMillis = 300)
                     ) + fadeOut(
                         animationSpec = tween(durationMillis = 150, easing = EaseIn)
                     )
-                )
+                ).using(SizeTransform(clip = false))
             },
-            label = "buttonTitleTransition"
         ) {
             Text(
                 text = it,
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Medium
                 ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .clearAndSetSemantics { }
                     .fillMaxWidth()
-                    .padding(bottom = 40.dp)
             )
         }
-
+        Spacer(Modifier.height(44.dp))
         RecognitionButton(
             onClick = onButtonClick,
             onLongClick = onButtonLongClick,
