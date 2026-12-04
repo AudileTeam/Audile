@@ -415,4 +415,5 @@
     <string name="music_services_links_order">Les boutons de l\'écran de titre s\'affichent dans cet ordre.</string>
     <string name="about_pref_title_translations">Traductions</string>
     <string name="about_pref_subtitle_translations">Aidez-nous à traduire l\'application dans votre langue</string>
+    <string name="scroll_to_top">Remonter en haut de la page</string>
 </resources>
