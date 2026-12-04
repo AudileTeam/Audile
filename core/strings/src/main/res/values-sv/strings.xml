@@ -7,13 +7,13 @@
     <string name="widget_tap_to_recognize">Tryck för att identifiera</string>
     <string name="widget_tap_to_try_again">Tryck för att försöka igen</string>
     <string name="widget_listening">Lyssnar</string>
-    <string name="widget_listening_subtitle">Dröj kvar</string>
+    <string name="widget_listening_subtitle">Vänta</string>
     <string name="widget_listening_subtitle_extra_time">Försöker en gång till</string>
     <string name="recognition_widget_description">Identifiera låten med ett tryck</string>
     <string name="notification_tap_to_recognize">Tryck för att identifiera</string>
     <string name="notification_tap_to_recognize_subtitle">Identifiera musik medan andra appar används</string>
     <string name="notification_listening">Lyssnar</string>
-    <string name="notification_listening_subtitle">Var god vänta</string>
+    <string name="notification_listening_subtitle">Vänta</string>
     <string name="notification_listening_subtitle_extra_time">Försöker en gång till</string>
     <string name="quick_tile_recognize">Identifiera låt</string>
     <string name="quick_tile_cancel_recognition">Avbryt identifiering</string>
@@ -40,7 +40,7 @@
     <string name="delete">Radera</string>
     <string name="hide">Dölj</string>
     <string name="show">Visa</string>
-    <string name="edit">Ändra</string>
+    <string name="edit">Redigera</string>
     <string name="clear_text_field">Rensa</string>
     <string name="text_field_must_not_be_empty">Får inte lämnas tomt</string>
     <string name="copy">Kopiera</string>
@@ -67,7 +67,7 @@
     <string name="popup_offline_mode">Offline-läge</string>
     <string name="button_retry_recognition">Försök igen</string>
     <string name="button_retry_recognition_hint">Håll intryckt för att försöka igen</string>
-    <string name="result_title_no_matches">Inga matchningar hittades</string>
+    <string name="result_title_no_matches">Inga träffar hittades</string>
     <string name="result_message_no_matches">Tyvärr kunde appen inte identifiera den här låten</string>
     <string name="result_title_no_sound_detected">Inget ljud upptäcktes</string>
     <string name="result_message_no_sound_detected_microphone">Se till att musiken spelas nära din enhet samt tillräckligt högt och försök sedan igen</string>
@@ -296,7 +296,7 @@
     <string name="restore_result_malformed_backup">Den här säkerhetskopian är skadad.</string>
     <string name="restore_result_not_backup">Den här filen är inte en giltig säkerhetskopia.</string>
     <string name="restore_result_newer_version">Den här säkerhetskopian skapades i en nyare version av appen och kan inte återställas.</string>
-    <string name="restore_will_restart_in">Appen startar om om %d sekunder.</string>
+    <string name="restore_will_restart_in">Appen startar om om %d sekunder</string>
     <string name="backup_restore_result_file_not_found">Säkerhetskopieringsfilen hittades inte.</string>
     <string name="backup_restore_unhandled_error">Ett oväntat fel uppstod.</string>
     <string name="backup_restore_unhandled_error_message">Se till att du har tillräckligt med ledigt utrymme och försök igen.</string>
@@ -390,9 +390,9 @@
     <string name="notification_channel_desc_backup">Status för automatisk säkerhetskopiering</string>
     <string name="auto_backup_notification_title">Den automatiska säkerhetskopieringen misslyckades</string>
     <string name="auto_backup_notification_auto_backup_was_turned_off">Automatisk säkerhetskopiering har stängts av</string>
-    <string name="auto_backup_error_access_denied">Det går inte att skriva till säkerhetskopieringsmappen. Välj mappen igen.</string>
-    <string name="auto_backup_error_file_not_found">Det gick inte att skapa säkerhetskopian i den valda mappen.</string>
-    <string name="auto_backup_error_unhandled">Ett oväntat fel uppstod. Kontrollera att det finns ledigt utrymme och att mappen fortfarande är tillgänglig.</string>
+    <string name="auto_backup_error_access_denied">Det går inte att skriva till säkerhetskopieringsmappen. Välj mappen igen</string>
+    <string name="auto_backup_error_file_not_found">Det gick inte att skapa säkerhetskopian i den valda mappen</string>
+    <string name="auto_backup_error_unhandled">Ett oväntat fel uppstod. Kontrollera att det finns ledigt utrymme och att mappen fortfarande är tillgänglig</string>
     <string name="notification_channel_name_auto_recognition_status">Automatisk identifiering</string>
     <string name="notification_channel_desc_auto_recognition_status">Status för automatisk identifiering</string>
     <string name="notification_channel_name_auto_recognition_result">Låtträffar från automatisk identifiering</string>
