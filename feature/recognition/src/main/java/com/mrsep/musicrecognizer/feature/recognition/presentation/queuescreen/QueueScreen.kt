@@ -103,6 +103,19 @@ internal fun QueueScreen(
                 val lazyListState = rememberLazyListState()
                 val lazyGridState = rememberLazyGridState()
                 val scrollToTopConnection = rememberScrollToTopNestedScrollConnection()
+                SideEffect(uiState.useGridLayout) {
+                    if (uiState.useGridLayout) {
+                        val anchorIndex = lazyListState.firstVisibleItemIndex
+                        if (lazyGridState.firstVisibleItemIndex != anchorIndex) {
+                            lazyGridState.requestScrollToItem(anchorIndex)
+                        }
+                    } else {
+                        val anchorIndex = lazyGridState.firstVisibleItemIndex
+                        if (lazyListState.firstVisibleItemIndex != anchorIndex) {
+                            lazyListState.requestScrollToItem(anchorIndex)
+                        }
+                    }
+                }
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -113,7 +126,11 @@ internal fun QueueScreen(
                 ) {
                     AnimatedContent(
                         targetState = uiState.useGridLayout,
-                        label = "Layout"
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(220, delayMillis = 90))
+                                .togetherWith(fadeOut(animationSpec = tween(90)))
+                        },
+                        label = "Layout",
                     ) { useGrid ->
                         if (useGrid) {
                             RecognitionLazyGrid(

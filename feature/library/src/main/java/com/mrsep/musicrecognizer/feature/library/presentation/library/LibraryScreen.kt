@@ -2,6 +2,7 @@ package com.mrsep.musicrecognizer.feature.library.presentation.library
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -78,6 +79,19 @@ internal fun LibraryScreen(
             val lazyGridState = rememberLazyGridState()
             val lazyListState = rememberLazyListState()
             val scrollToTopConnection = rememberScrollToTopNestedScrollConnection()
+            SideEffect(uiState.useGridLayout) {
+                if (uiState.useGridLayout) {
+                    val anchorIndex = lazyListState.firstVisibleItemIndex
+                    if (lazyGridState.firstVisibleItemIndex != anchorIndex) {
+                        lazyGridState.requestScrollToItem(anchorIndex)
+                    }
+                } else {
+                    val anchorIndex = lazyGridState.firstVisibleItemIndex
+                    if (lazyListState.firstVisibleItemIndex != anchorIndex) {
+                        lazyListState.requestScrollToItem(anchorIndex)
+                    }
+                }
+            }
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -86,9 +100,25 @@ internal fun LibraryScreen(
                     .fillMaxSize()
             ) {
                 var newFilterApplied by rememberSaveable { mutableStateOf(false) }
+                LaunchedEffect(uiState.trackFilter, uiState.useGridLayout) {
+                    if (!newFilterApplied) return@LaunchedEffect
+                    if (uiState.useGridLayout) {
+                        lazyListState.requestScrollToItem(0)
+                        lazyGridState.animateScrollToItem(0)
+                    } else {
+                        lazyGridState.requestScrollToItem(0)
+                        lazyListState.animateScrollToItem(0)
+                    }
+                    topBarBehaviour.state.contentOffset = 0f
+                    newFilterApplied = false
+                }
                 AnimatedContent(
                     targetState = uiState.useGridLayout,
-                    label = "Layout"
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(220, delayMillis = 90))
+                            .togetherWith(fadeOut(animationSpec = tween(90)))
+                    },
+                    label = "Layout",
                 ) { useGrid ->
                     if (useGrid) {
                         TrackLazyGrid(
@@ -101,13 +131,6 @@ internal fun LibraryScreen(
                                 .nestedScroll(topBarBehaviour.nestedScrollConnection)
                                 .fillMaxSize()
                         )
-                        LaunchedEffect(uiState.trackFilter) {
-                            if (newFilterApplied) {
-                                lazyGridState.animateScrollToItem(0)
-                                topBarBehaviour.state.contentOffset = 0f
-                                newFilterApplied = false
-                            }
-                        }
                     } else {
                         TrackLazyColumn(
                             trackList = uiState.trackList,
@@ -119,13 +142,6 @@ internal fun LibraryScreen(
                                 .nestedScroll(topBarBehaviour.nestedScrollConnection)
                                 .fillMaxSize()
                         )
-                        LaunchedEffect(uiState.trackFilter) {
-                            if (newFilterApplied) {
-                                lazyListState.animateScrollToItem(0)
-                                topBarBehaviour.state.contentOffset = 0f
-                                newFilterApplied = false
-                            }
-                        }
                     }
                 }
                 androidx.compose.animation.AnimatedVisibility(
