@@ -231,9 +231,9 @@
     <string name="recognition_provider_dialog_title">Tjänst</string>
     <string name="recognition_provider_dialog_message">Välj identifieringstjänst:</string>
     <string name="recognition_provider_dialog_format_auth">%s-autentisering:</string>
-    <string name="audd_help_dialog_message">AudD är en betaltjänst som erbjuder en 14 dagars gratis provperiod. För att använda tjänsten behöver du skapa ett konto och hämta din privata API-token. <![CDATA[<a href=%1$s>Skapa konto</a>]]> om du inte har ett än.</string>
+    <string name="audd_help_dialog_message"><![CDATA[AudD är en betaltjänst som erbjuder en 14 dagars gratis provperiod. För att använda tjänsten behöver du skapa ett konto och hämta din privata API-token. <a href=%1$s>Skapa konto</a> om du inte har ett än.]]></string>
     <string name="audd_help_dialog_message_empty_token">Du kan testa tjänsten utan att ange någon token, men observera att detta begränsar antalet identifieringar per dag.</string>
-    <string name="acr_cloud_help_dialog_message">ACRCloud är en betaltjänst som erbjuder en gratis provperiod samt begränsad användning för utvecklingsändamål. För att använda tjänsten behöver du skapa ett konto och registrera ett projekt. Om du stöter på problem kan du läsa <![CDATA[<a href=%1$s>den här guiden</a>]]>.</string>
+    <string name="acr_cloud_help_dialog_message"><![CDATA[ACRCloud är en betaltjänst som erbjuder en gratis provperiod samt begränsad användning för utvecklingsändamål. För att använda tjänsten behöver du skapa ett konto och registrera ett projekt. Om du stöter på problem kan du läsa <a href=%1$s>den här guiden</a>.]]></string>
     <string name="acr_cloud_help_dialog_steps_title">Tänk på följande steg:</string>
     <string name="acr_cloud_help_dialog_step1">Välj den geografiska region som är närmast dig för att minimera internetfördröjningen</string>
     <string name="acr_cloud_help_dialog_step2">Ställ in ljudkällan till \"Inspelat ljud\"</string>
@@ -296,7 +296,7 @@
     <string name="restore_result_malformed_backup">Den här säkerhetskopian är skadad.</string>
     <string name="restore_result_not_backup">Den här filen är inte en giltig säkerhetskopia.</string>
     <string name="restore_result_newer_version">Den här säkerhetskopian skapades i en nyare version av appen och kan inte återställas.</string>
-    <string name="restore_will_restart_in">Appen startar om om %d sekunder.</string>
+    <string name="restore_will_restart_in">Appen startar om om %d sekunder</string>
     <string name="backup_restore_result_file_not_found">Säkerhetskopieringsfilen hittades inte.</string>
     <string name="backup_restore_unhandled_error">Ett oväntat fel uppstod.</string>
     <string name="backup_restore_unhandled_error_message">Se till att du har tillräckligt med ledigt utrymme och försök igen.</string>
