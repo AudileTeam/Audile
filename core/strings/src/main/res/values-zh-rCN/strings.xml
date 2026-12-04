@@ -399,4 +399,5 @@
     <string name="music_services_links_order">歌曲屏幕上的按钮以该顺序显示。</string>
     <string name="about_pref_title_translations">翻译</string>
     <string name="about_pref_subtitle_translations">帮助将本应用翻译为你的语言</string>
+    <string name="scroll_to_top">滚动到顶部</string>
 </resources>
