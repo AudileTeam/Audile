@@ -75,7 +75,11 @@ data class ShazamResponseJson(
         @SerialName("relatedtracksurl")
         val relatedtracksurl: String?,
         @SerialName("albumadamid")
-        val albumadamid: String?
+        val albumadamid: String?,
+        @SerialName("trackadamid")
+        val trackadamid: String?,
+        @SerialName("releasedate")
+        val releasedate: String?,
     ) {
         @Serializable
         data class Images(
