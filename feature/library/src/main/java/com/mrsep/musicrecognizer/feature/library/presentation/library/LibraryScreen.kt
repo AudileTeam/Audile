@@ -79,7 +79,12 @@ internal fun LibraryScreen(
             val lazyGridState = rememberLazyGridState()
             val lazyListState = rememberLazyListState()
             val scrollToTopConnection = rememberScrollToTopNestedScrollConnection()
+            var syncScrollOnLayoutChange by remember { mutableStateOf(false) }
             SideEffect(uiState.useGridLayout) {
+                if (!syncScrollOnLayoutChange) {
+                    syncScrollOnLayoutChange = true
+                    return@SideEffect
+                }
                 if (uiState.useGridLayout) {
                     val anchorIndex = lazyListState.firstVisibleItemIndex
                     if (lazyGridState.firstVisibleItemIndex != anchorIndex) {
