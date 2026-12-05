@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.common.di.DefaultDispatcher
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackDataField
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,7 +32,6 @@ import kotlin.time.Duration.Companion.milliseconds
 internal class LibrarySearchViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     private val trackRepository: TrackRepository,
-    private val dateTimeFormatter: AppDateTimeFormatter,
     @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
@@ -65,7 +63,7 @@ internal class LibrarySearchViewModel @Inject constructor(
                 )
             } else {
                 trackRepository.getSearchResultFlow(query, searchScope)
-                    .map { result -> result.toUi(dateTimeFormatter) }
+                    .map { result -> result.toUi() }
             }
         }
         .flowOn(defaultDispatcher)

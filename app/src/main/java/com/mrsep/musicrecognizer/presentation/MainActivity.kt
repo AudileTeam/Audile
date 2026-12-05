@@ -39,6 +39,7 @@ import com.mrsep.musicrecognizer.core.domain.recognition.AudioRecordingControlle
 import com.mrsep.musicrecognizer.core.domain.recognition.RecognitionInteractor
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
 import com.mrsep.musicrecognizer.core.ui.theme.MusicRecognizerTheme
+import com.mrsep.musicrecognizer.core.ui.util.ProvideAppDateTime
 import com.mrsep.musicrecognizer.feature.recognition.service.RecognitionControlActivity.Companion.getRequiredPermissionsForRecognition
 import com.mrsep.musicrecognizer.feature.recognition.service.RecognitionControlService
 import dagger.hilt.android.AndroidEntryPoint
@@ -100,42 +101,44 @@ class MainActivity : ComponentActivity() {
         controlPrerecording()
         enableEdgeToEdge()
         setContent {
-            val windowSizeClass = calculateWindowSizeClass(this)
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-            val darkTheme = shouldUseDarkTheme(uiState)
-            val pendingRecognitionRequest by viewModel.pendingRecognitionRequest.collectAsStateWithLifecycle()
-            val unviewedTracksCount = viewModel.unviewedTracksCount.collectAsStateWithLifecycle()
+            ProvideAppDateTime {
+                val windowSizeClass = calculateWindowSizeClass(this)
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+                val darkTheme = shouldUseDarkTheme(uiState)
+                val pendingRecognitionRequest by viewModel.pendingRecognitionRequest.collectAsStateWithLifecycle()
+                val unviewedTracksCount = viewModel.unviewedTracksCount.collectAsStateWithLifecycle()
 
-            MusicRecognizerTheme(
-                darkTheme = darkTheme,
-                dynamicColor = shouldUseDynamicColors(uiState),
-                pureBlack = shouldUsePureBlack(uiState)
-            ) {
-                // Update enableEdgeToEdge to match user theme mode
-                DisposableEffect(darkTheme) {
-                    enableEdgeToEdge(
-                        statusBarStyle = SystemBarStyle.auto(
-                            Color.TRANSPARENT,
-                            Color.TRANSPARENT,
-                        ) { darkTheme },
-                        navigationBarStyle = if (darkTheme) {
-                            SystemBarStyle.dark(Color.TRANSPARENT)
-                        } else {
-                            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                        }
-                    )
-                    onDispose {}
-                }
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    AppNavigation(
-                        unviewedTracksCount = unviewedTracksCount,
-                        pendingRecognitionRequest = pendingRecognitionRequest,
-                        setPendingRecognitionRequest = viewModel::setPendingRecognitionRequest,
-                        shouldShowNavRail = shouldShowNavRail(windowSizeClass),
-                        isExpandedScreen = isExpandedScreen(windowSizeClass),
-                        restoreState = savedInstanceState != null,
-                        hideSplashScreen = { keepSplashScreen = false }
-                    )
+                MusicRecognizerTheme(
+                    darkTheme = darkTheme,
+                    dynamicColor = shouldUseDynamicColors(uiState),
+                    pureBlack = shouldUsePureBlack(uiState)
+                ) {
+                    // Update enableEdgeToEdge to match user theme mode
+                    DisposableEffect(darkTheme) {
+                        enableEdgeToEdge(
+                            statusBarStyle = SystemBarStyle.auto(
+                                Color.TRANSPARENT,
+                                Color.TRANSPARENT,
+                            ) { darkTheme },
+                            navigationBarStyle = if (darkTheme) {
+                                SystemBarStyle.dark(Color.TRANSPARENT)
+                            } else {
+                                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                            }
+                        )
+                        onDispose {}
+                    }
+                    Surface(modifier = Modifier.fillMaxSize()) {
+                        AppNavigation(
+                            unviewedTracksCount = unviewedTracksCount,
+                            pendingRecognitionRequest = pendingRecognitionRequest,
+                            setPendingRecognitionRequest = viewModel::setPendingRecognitionRequest,
+                            shouldShowNavRail = shouldShowNavRail(windowSizeClass),
+                            isExpandedScreen = isExpandedScreen(windowSizeClass),
+                            restoreState = savedInstanceState != null,
+                            hideSplashScreen = { keepSplashScreen = false }
+                        )
+                    }
                 }
             }
         }

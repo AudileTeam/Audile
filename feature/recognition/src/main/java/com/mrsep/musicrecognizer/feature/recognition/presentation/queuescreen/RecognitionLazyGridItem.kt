@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mrsep.musicrecognizer.core.ui.util.formatRelativeToToday
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.EnqueuedRecognitionUi
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 import com.mrsep.musicrecognizer.core.ui.R as UiR
@@ -141,7 +142,7 @@ internal fun RecognitionLazyGridItem(
             Spacer(Modifier.height(2.dp))
             if (showCreationDate) {
                 Text(
-                    text = recognition.creationDateShort,
+                    text = formatRelativeToToday(recognition.creationDate),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

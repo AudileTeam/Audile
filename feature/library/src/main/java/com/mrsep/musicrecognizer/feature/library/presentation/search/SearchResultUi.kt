@@ -1,7 +1,6 @@
 package com.mrsep.musicrecognizer.feature.library.presentation.search
 
 import androidx.compose.runtime.Immutable
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.track.model.SearchResult
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackDataField
 import com.mrsep.musicrecognizer.feature.library.presentation.model.TrackUi
@@ -30,9 +29,7 @@ internal sealed class SearchResultUi {
     }
 }
 
-internal fun SearchResult.toUi(
-    dateTimeFormatter: AppDateTimeFormatter
-): SearchResultUi = when (this) {
+internal fun SearchResult.toUi(): SearchResultUi = when (this) {
     is SearchResult.Pending -> SearchResultUi.Pending(
         query = query,
         searchScope = searchScope.toImmutableSet(),
@@ -41,7 +38,7 @@ internal fun SearchResult.toUi(
         query = query,
         searchScope = searchScope.toImmutableSet(),
         data = data
-            .map { track -> track.toUi(dateTimeFormatter) }
+            .map { track -> track.toUi() }
             .toImmutableList()
     )
 }

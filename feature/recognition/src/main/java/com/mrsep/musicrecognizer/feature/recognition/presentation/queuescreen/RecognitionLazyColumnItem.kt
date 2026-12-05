@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionWorkStatus
+import com.mrsep.musicrecognizer.core.ui.util.formatRelativeToToday
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.EnqueuedRecognitionUi
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.RemoteRecognitionResultUi
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
@@ -152,7 +153,7 @@ internal fun RecognitionLazyColumnItem(
             if (showCreationDate) {
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = recognition.creationDateShort,
+                    text = formatRelativeToToday(recognition.creationDate),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

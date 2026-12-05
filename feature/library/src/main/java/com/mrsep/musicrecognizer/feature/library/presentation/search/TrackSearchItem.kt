@@ -25,6 +25,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackDataField
+import com.mrsep.musicrecognizer.core.ui.util.formatRelativeToToday
 import com.mrsep.musicrecognizer.core.ui.util.forwardingPainter
 import com.mrsep.musicrecognizer.feature.library.presentation.model.TrackUi
 import kotlinx.collections.immutable.ImmutableSet
@@ -113,7 +114,7 @@ internal fun TrackSearchItem(
             if (showRecognitionDate) {
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = track.recognitionDate,
+                    text = formatRelativeToToday(track.recognitionDate),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall,

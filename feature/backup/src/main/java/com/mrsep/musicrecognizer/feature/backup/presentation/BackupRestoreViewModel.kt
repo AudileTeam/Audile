@@ -6,7 +6,6 @@ import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.common.di.IoDispatcher
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupPreferences
 import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupResult
 import com.mrsep.musicrecognizer.core.domain.preferences.FavoritesMode
@@ -55,7 +54,6 @@ internal class BackupRestoreViewModel @Inject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val autoBackupScheduler: AutoBackupScheduler,
     private val treeDocuments: BackupTreeDocuments,
-    private val dateTimeFormatter: AppDateTimeFormatter,
     private val backupNotificationHelper: BackupNotificationHelper,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
@@ -108,8 +106,6 @@ internal class BackupRestoreViewModel @Inject constructor(
         SharingStarted.WhileSubscribed(5_000),
         AutoBackupUiState.Loading,
     )
-
-    val dateFormatter: AppDateTimeFormatter get() = dateTimeFormatter
 
     private val backupMasterJob = SupervisorJob()
     private val backupScope = viewModelScope + backupMasterJob

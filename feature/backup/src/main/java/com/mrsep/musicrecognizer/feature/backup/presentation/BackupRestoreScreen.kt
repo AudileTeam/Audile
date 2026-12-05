@@ -34,6 +34,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
@@ -57,16 +58,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupResult
 import com.mrsep.musicrecognizer.core.ui.components.LoadingStub
 import com.mrsep.musicrecognizer.core.ui.components.preferences.PreferenceClickableItem
 import com.mrsep.musicrecognizer.core.ui.components.preferences.PreferenceGroup
 import com.mrsep.musicrecognizer.core.ui.components.preferences.PreferenceSwitchItem
+import com.mrsep.musicrecognizer.core.ui.util.formatRelativeToToday
 import com.mrsep.musicrecognizer.feature.backup.BackupNotificationHelper
 import com.mrsep.musicrecognizer.feature.backup.RestoreResult
 import com.mrsep.musicrecognizer.feature.backup.data.BackupFileNames
-import java.time.ZoneId
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 import com.mrsep.musicrecognizer.core.ui.R as UiR
 
@@ -374,10 +374,7 @@ internal fun BackupRestoreScreen(
                                         .padding(16.dp)
                                 ) {
                                     Text(
-                                        text = autoBackupStatusText(
-                                            state = autoBackupState,
-                                            dateFormatter = viewModel.dateFormatter,
-                                        ),
+                                        text = autoBackupStatusText(state = autoBackupState),
                                         style = MaterialTheme.typography.titleSmall,
                                         color = if (shouldShowError) {
                                             MaterialTheme.colorScheme.error
@@ -439,9 +436,9 @@ internal fun BackupRestoreScreen(
 }
 
 @Composable
+@ReadOnlyComposable
 private fun autoBackupStatusText(
     state: AutoBackupUiState.Ready,
-    dateFormatter: AppDateTimeFormatter,
 ): String {
     if (state.isRunning) {
         return stringResource(StringsR.string.backup_in_progress)
@@ -454,16 +451,12 @@ private fun autoBackupStatusText(
         }
 
         is AutoBackupResult.Success -> {
-            val relativeDate = dateFormatter.formatRelativeToToday(
-                lastResult.timestamp.atZone(ZoneId.systemDefault())
-            )
+            val relativeDate = formatRelativeToToday(lastResult.timestamp)
             stringResource(StringsR.string.auto_backup_status_last_success, relativeDate)
         }
 
         is AutoBackupResult.Failure -> {
-            val relativeDate = dateFormatter.formatRelativeToToday(
-                lastResult.timestamp.atZone(ZoneId.systemDefault())
-            )
+            val relativeDate = formatRelativeToToday(lastResult.timestamp)
             val reason = BackupNotificationHelper.localizedError(
                 LocalContext.current,
                 lastResult,

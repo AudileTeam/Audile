@@ -1,8 +1,7 @@
 package com.mrsep.musicrecognizer.feature.library.presentation.model
 
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackPreview
-import java.time.ZoneId
+import java.time.Instant
 import javax.annotation.concurrent.Immutable
 
 @Immutable
@@ -12,18 +11,16 @@ internal data class TrackUi(
     val artist: String,
     val album: String?,
     val artworkThumbUrl: String?,
-    val recognitionDate: String,
+    val recognitionDate: Instant,
     val isViewed: Boolean,
 )
 
-internal fun TrackPreview.toUi(dateTimeFormatter: AppDateTimeFormatter) = TrackUi(
+internal fun TrackPreview.toUi() = TrackUi(
     id = id,
     title = title,
     artist = artist,
     album = album,
     artworkThumbUrl = artworkThumbUrl ?: artworkUrl,
-    recognitionDate = dateTimeFormatter.formatRelativeToToday(
-        recognitionDate.atZone(ZoneId.systemDefault())
-    ),
+    recognitionDate = recognitionDate,
     isViewed = isViewed,
 )

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionWorkStatus
+import com.mrsep.musicrecognizer.core.ui.util.formatMediumDateTime
 import com.mrsep.musicrecognizer.core.ui.util.shareFile
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.EnqueuedRecognitionUi
 import com.mrsep.musicrecognizer.feature.recognition.presentation.model.RemoteRecognitionResultUi
@@ -99,7 +100,7 @@ internal fun RecognitionActionsBottomSheet(
         Text(
             text = stringResource(
                 StringsR.string.format_recognition_created,
-                recognition.creationDateLong
+                formatMediumDateTime(recognition.creationDate)
             ),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier

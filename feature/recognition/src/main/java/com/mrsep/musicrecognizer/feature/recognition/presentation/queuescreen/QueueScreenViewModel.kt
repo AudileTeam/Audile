@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.audio.audioplayer.PlayerController
 import com.mrsep.musicrecognizer.core.audio.audioplayer.PlayerStatus
 import com.mrsep.musicrecognizer.core.common.di.DefaultDispatcher
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.recognition.EnqueuedRecognitionRepository
 import com.mrsep.musicrecognizer.core.domain.recognition.EnqueuedRecognitionScheduler
@@ -32,7 +31,6 @@ internal class QueueScreenViewModel @Inject constructor(
     private val recognitionScheduler: EnqueuedRecognitionScheduler,
     private val deleteEnqueuedRecognitionUseCase: DeleteEnqueuedRecognition,
     private val playerController: PlayerController,
-    private val dateFormatter: AppDateTimeFormatter,
     networkMonitor: NetworkMonitor,
     batteryMonitor: BatteryMonitor,
     @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher,
@@ -46,7 +44,7 @@ internal class QueueScreenViewModel @Inject constructor(
     ) { enqueuedList, preferences, batteryLow, offline ->
         QueueScreenUiState.Success(
             recognitionList = enqueuedList
-                .map { it.toUi(dateFormatter) }
+                .map { it.toUi() }
                 .toImmutableList(),
             useGridLayout = preferences.useGridForRecognitionQueue,
             showCreationDate = preferences.showCreationDateInQueue,

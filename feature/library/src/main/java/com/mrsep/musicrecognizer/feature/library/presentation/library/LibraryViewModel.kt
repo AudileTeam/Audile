@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.common.di.DefaultDispatcher
-import com.mrsep.musicrecognizer.core.common.util.AppDateTimeFormatter
 import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
@@ -24,7 +23,6 @@ import javax.inject.Inject
 internal class LibraryViewModel @Inject constructor(
     private val trackRepository: TrackRepository,
     private val preferencesRepository: PreferencesRepository,
-    private val dateTimeFormatter: AppDateTimeFormatter,
     @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher,
     private val deleteTrackUseCase: DeleteTrack,
 ) : ViewModel() {
@@ -48,7 +46,7 @@ internal class LibraryViewModel @Inject constructor(
                 .map { trackList ->
                     LibraryUiState.Success(
                         trackList = trackList
-                            .map { track -> track.toUi(dateTimeFormatter) }
+                            .map { track -> track.toUi() }
                             .toImmutableList(),
                         trackFilter = preferences.trackFilter,
                         isEmptyLibrary = false,

@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.mrsep.musicrecognizer.core.ui.components.MultiSelectionState
+import com.mrsep.musicrecognizer.core.ui.util.formatRelativeToToday
 import com.mrsep.musicrecognizer.core.ui.util.forwardingPainter
 import com.mrsep.musicrecognizer.feature.library.presentation.model.TrackUi
 import kotlinx.collections.immutable.ImmutableList
@@ -147,7 +148,7 @@ private fun TrackLazyGridItem(
             Spacer(Modifier.height(2.dp))
             if (showRecognitionDate) {
                 Text(
-                    text = track.recognitionDate,
+                    text = formatRelativeToToday(track.recognitionDate),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
