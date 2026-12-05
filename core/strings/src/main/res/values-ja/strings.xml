@@ -397,4 +397,6 @@
     <string name="auto_recognition_battery_unrestricted_required">自動認識を使用するように、アプリのバックグラウンドでのパッテリー使用許可を「制限なし」に設定する必要です</string>
     <string name="music_services_links_extra_lookup">利用するサービスだけを選択してください。サービスによって、認識直後に追加の検索が行われるものがあります。</string>
     <string name="music_services_links_order">トラック画面上のボタンはこちらの順番で表示されます。</string>
+    <string name="about_pref_title_translations">翻訳</string>
+    <string name="about_pref_subtitle_translations">アプリを自分の言語に翻訳するのを手伝う</string>
 </resources>

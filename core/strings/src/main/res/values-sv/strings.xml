@@ -7,13 +7,13 @@
     <string name="widget_tap_to_recognize">Tryck för att identifiera</string>
     <string name="widget_tap_to_try_again">Tryck för att försöka igen</string>
     <string name="widget_listening">Lyssnar</string>
-    <string name="widget_listening_subtitle">Dröj kvar</string>
+    <string name="widget_listening_subtitle">Vänta</string>
     <string name="widget_listening_subtitle_extra_time">Försöker en gång till</string>
     <string name="recognition_widget_description">Identifiera låten med ett tryck</string>
     <string name="notification_tap_to_recognize">Tryck för att identifiera</string>
     <string name="notification_tap_to_recognize_subtitle">Identifiera musik medan andra appar används</string>
     <string name="notification_listening">Lyssnar</string>
-    <string name="notification_listening_subtitle">Var god vänta</string>
+    <string name="notification_listening_subtitle">Vänta</string>
     <string name="notification_listening_subtitle_extra_time">Försöker en gång till</string>
     <string name="quick_tile_recognize">Identifiera låt</string>
     <string name="quick_tile_cancel_recognition">Avbryt identifiering</string>
@@ -40,7 +40,7 @@
     <string name="delete">Radera</string>
     <string name="hide">Dölj</string>
     <string name="show">Visa</string>
-    <string name="edit">Ändra</string>
+    <string name="edit">Redigera</string>
     <string name="clear_text_field">Rensa</string>
     <string name="text_field_must_not_be_empty">Får inte lämnas tomt</string>
     <string name="copy">Kopiera</string>
@@ -67,7 +67,7 @@
     <string name="popup_offline_mode">Offline-läge</string>
     <string name="button_retry_recognition">Försök igen</string>
     <string name="button_retry_recognition_hint">Håll intryckt för att försöka igen</string>
-    <string name="result_title_no_matches">Inga matchningar hittades</string>
+    <string name="result_title_no_matches">Inga träffar hittades</string>
     <string name="result_message_no_matches">Tyvärr kunde appen inte identifiera den här låten</string>
     <string name="result_title_no_sound_detected">Inget ljud upptäcktes</string>
     <string name="result_message_no_sound_detected_microphone">Se till att musiken spelas nära din enhet samt tillräckligt högt och försök sedan igen</string>
@@ -231,9 +231,9 @@
     <string name="recognition_provider_dialog_title">Tjänst</string>
     <string name="recognition_provider_dialog_message">Välj identifieringstjänst:</string>
     <string name="recognition_provider_dialog_format_auth">%s-autentisering:</string>
-    <string name="audd_help_dialog_message">AudD är en betaltjänst som erbjuder en 14 dagars gratis provperiod. För att använda tjänsten behöver du skapa ett konto och hämta din privata API-token. <![CDATA[<a href="%1$s">Skapa konto</a>]]> om du inte har ett än.</string>
+    <string name="audd_help_dialog_message"><![CDATA[AudD är en betaltjänst som erbjuder en 14 dagars gratis provperiod. För att använda tjänsten behöver du skapa ett konto och hämta din privata API-token. <a href=%1$s>Skapa konto</a> om du inte har ett än.]]></string>
     <string name="audd_help_dialog_message_empty_token">Du kan testa tjänsten utan att ange någon token, men observera att detta begränsar antalet identifieringar per dag.</string>
-    <string name="acr_cloud_help_dialog_message">ACRCloud är en betaltjänst som erbjuder en gratis provperiod samt begränsad användning för utvecklingsändamål. För att använda tjänsten behöver du skapa ett konto och registrera ett projekt. Om du stöter på problem kan du läsa <![CDATA[<a href="%1$s">den här guiden</a>]]>.</string>
+    <string name="acr_cloud_help_dialog_message"><![CDATA[ACRCloud är en betaltjänst som erbjuder en gratis provperiod samt begränsad användning för utvecklingsändamål. För att använda tjänsten behöver du skapa ett konto och registrera ett projekt. Om du stöter på problem kan du läsa <a href=%1$s>den här guiden</a>.]]></string>
     <string name="acr_cloud_help_dialog_steps_title">Tänk på följande steg:</string>
     <string name="acr_cloud_help_dialog_step1">Välj den geografiska region som är närmast dig för att minimera internetfördröjningen</string>
     <string name="acr_cloud_help_dialog_step2">Ställ in ljudkällan till \"Inspelat ljud\"</string>
@@ -261,7 +261,7 @@
     <string name="pref_title_music_services_links">Länkar till musiktjänster</string>
     <string name="pref_subtitle_format_more_services">"%1$s, och %2$d till"</string>
     <string name="pref_subtitle_no_selected_services">Inga</string>
-    <string name="music_services_links_dialog">Välj vilka musiktjänster du vill se webblänkar för (om tillgängligt):</string>
+    <string name="music_services_links_dialog">Välj vilka musiktjänster du vill se länkar till:</string>
     <string name="pref_group_misc">Diverse</string>
     <string name="pref_title_vibration_feedback">Vibrationsåterkoppling</string>
     <string name="vibration_feedback_dialog_title">Vibration</string>
@@ -296,7 +296,7 @@
     <string name="restore_result_malformed_backup">Den här säkerhetskopian är skadad.</string>
     <string name="restore_result_not_backup">Den här filen är inte en giltig säkerhetskopia.</string>
     <string name="restore_result_newer_version">Den här säkerhetskopian skapades i en nyare version av appen och kan inte återställas.</string>
-    <string name="restore_will_restart_in">Appen startar om om %d sekunder.</string>
+    <string name="restore_will_restart_in">Appen startar om om %d sekunder</string>
     <string name="backup_restore_result_file_not_found">Säkerhetskopieringsfilen hittades inte.</string>
     <string name="backup_restore_unhandled_error">Ett oväntat fel uppstod.</string>
     <string name="backup_restore_unhandled_error_message">Se till att du har tillräckligt med ledigt utrymme och försök igen.</string>
@@ -352,10 +352,72 @@
     <string name="notification_channel_desc_background_result">Visar låtresultat när appen är minimerad eller när du inte är på identifieringsskärmen</string>
     <string name="notification_channel_name_scheduled_result">Låtresultat från planerade identifieringar</string>
     <string name="notification_channel_desc_scheduled_result">Visar låtresultat från identifieringar som planerades när enheten var offline eller i samband med oväntade matchningsfel</string>
-
     <string name="crash_dialog_title">Audile har kraschat</string>
     <string name="crash_dialog_message">Appen råkade dessvärre ut för ett oväntat fel, vilket fick den att krascha. Vill du skicka en felrapport via e-post för att hjälpa utvecklaren att lösa problemet\?</string>
     <string name="crash_dialog_comment_prompt">Du kan lägga till mer information här:</string>
     <string name="crash_dialog_button_send">Skicka</string>
     <string name="crash_dialog_button_cancel">Avbryt</string>
+    <string name="quick_tile_auto_recognition">Automatisk identifiering</string>
+    <string name="recognition_status_retry">Nytt försök är schemalagt</string>
+    <string name="recognition_queue_offline_paused">Kön är pausad eftersom internetanslutning saknas</string>
+    <string name="recognition_queue_low_battery_paused">Kön är pausad eftersom batterinivån är låg</string>
+    <string name="recognition_queue_low_battery_allow">Tillåt den här gången</string>
+    <string name="pref_title_auto_delete_sample_on_match">Ta bort inspelningen automatiskt när en träff hittas</string>
+    <string name="backup_unencrypted_message">Säkerhetskopiorna är inte krypterade. Förvara dem på en privat plats.</string>
+    <string name="pref_group_auto_backup">Automatisk säkerhetskopiering</string>
+    <string name="pref_title_auto_backup">Automatisk säkerhetskopiering</string>
+    <string name="pref_subtitle_auto_backup">Spara regelbundet en säkerhetskopia i en mapp som du väljer</string>
+    <string name="pref_title_backup_location">Plats för säkerhetskopia</string>
+    <string name="pref_subtitle_backup_location">Säkerhetskopian sparas i: %s</string>
+    <string name="pref_title_backup_frequency">Säkerhetskopieringsintervall</string>
+    <string name="pref_subtitle_backup_frequency_one">Varje dag</string>
+    <plurals name="pref_subtitle_backup_frequency">
+        <item quantity="one">Med %d dags mellanrum</item>
+        <item quantity="other">Med %d dagars mellanrum</item>
+    </plurals>
+    <string name="backup_frequency_dialog_title">Säkerhetskopieringsintervall</string>
+    <string name="pref_title_backup_retention">Säkerhetskopior att behålla</string>
+    <plurals name="pref_subtitle_backup_retention">
+        <item quantity="one">Senaste %d säkerhetskopia</item>
+        <item quantity="other">Senaste %d säkerhetskopior</item>
+    </plurals>
+    <string name="pref_subtitle_backup_retention_unlimited">Behåll alla</string>
+    <string name="backup_retention_dialog_title">Säkerhetskopior att behålla</string>
+    <string name="auto_backup_status_last_success">Senaste säkerhetskopian: %s</string>
+    <string name="auto_backup_status_last_failure">Senaste försöket misslyckades: %s</string>
+    <string name="auto_backup_status_scheduled">En säkerhetskopia är schemalagd</string>
+    <string name="notification_channel_name_backup">Säkerhetskopiering</string>
+    <string name="notification_channel_desc_backup">Status för automatisk säkerhetskopiering</string>
+    <string name="auto_backup_notification_title">Den automatiska säkerhetskopieringen misslyckades</string>
+    <string name="auto_backup_notification_auto_backup_was_turned_off">Automatisk säkerhetskopiering har stängts av</string>
+    <string name="auto_backup_error_access_denied">Det går inte att skriva till säkerhetskopieringsmappen. Välj mappen igen</string>
+    <string name="auto_backup_error_file_not_found">Det gick inte att skapa säkerhetskopian i den valda mappen</string>
+    <string name="auto_backup_error_unhandled">Ett oväntat fel uppstod. Kontrollera att det finns ledigt utrymme och att mappen fortfarande är tillgänglig</string>
+    <string name="notification_channel_name_auto_recognition_status">Automatisk identifiering</string>
+    <string name="notification_channel_desc_auto_recognition_status">Status för automatisk identifiering</string>
+    <string name="notification_channel_name_auto_recognition_result">Låtträffar från automatisk identifiering</string>
+    <string name="notification_channel_desc_auto_recognition_result">Visar låtar som hittats med automatisk identifiering</string>
+    <string name="notification_auto_recognition_status_title_on">Automatisk identifiering är på</string>
+    <string name="notification_auto_recognition_status_subtitle_on">Identifierar musik i din omgivning fortlöpande</string>
+    <string name="notification_auto_recognition_status_title_off">Automatisk identifiering är av</string>
+    <string name="notification_auto_recognition_status_waiting_network">Väntar på nätverksanslutning</string>
+    <string name="notification_auto_recognition_status_low_battery">Pausad eftersom batterinivån är låg</string>
+    <string name="notification_auto_recognition_status_during_call">Pausad under ett samtal</string>
+    <string name="notification_auto_recognition_status_time_limit">Tidsgränsen för sessionen har nåtts</string>
+    <string name="notification_auto_recognition_now_playing">Spelar nu: %1$s – %2$s</string>
+    <plurals name="notification_auto_recognition_songs_found">
+        <item quantity="one">%d låt hittades</item>
+        <item quantity="other">%d låtar hittades</item>
+    </plurals>
+    <string name="notification_auto_recognition_action_turn_off">Stäng av</string>
+    <string name="notification_auto_recognition_action_turn_on">Slå på</string>
+    <string name="auto_recognition_battery_unrestricted_required">För att använda automatisk identifiering måste batterianvändningen för appen vara inställd på Obegränsad</string>
+    <string name="quick_tile_auto_recognition_now_playing">Spelar nu</string>
+    <string name="app_shortcut_start_auto_recognition_short">Automatisk identifiering</string>
+    <string name="app_shortcut_start_auto_recognition_long">Automatisk identifiering</string>
+    <string name="music_services_links_extra_lookup">Aktivera bara de tjänster du använder. Vissa gör en extra sökning efter varje identifiering.</string>
+    <string name="music_services_links_order">Länkarna på låtens skärm visas i den här ordningen.</string>
+    <string name="about_pref_title_translations">Översättningar</string>
+    <string name="about_pref_subtitle_translations">Hjälp till att översätta appen till ditt språk</string>
+    <string name="scroll_to_top">Rulla längst upp</string>
 </resources>

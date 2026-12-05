@@ -1,0 +1,10 @@
+<b>Audile</b> 是一個開源音樂辨識應用程式可以幫助您快速且準確的辨識一個在您周圍播放的音樂。
+本應用程式整合了 AudD、ACRCloud 和 Shazam 用於辨識歌曲，使用 Odesli 取得各個平臺的音樂連結。
+
+<b>功能：</b>
+
+<b>辨識</b> — Audile 讓您可以點擊一下即可辨識曲目。本應用程式可以記錄來自麥克風或是裝置的音源，包含使用喇叭播放的音樂。If you are offline, the recording can be saved and recognition continues once you are back online.
+<b>自動辨識</b> - The app can run recognition in the background at intervals and notify you of each match as it is found. This feature uses only the microphone.
+<b>背景使用</b> - Use the app seamlessly from the notification drawer, a home screen widget, a floating button, or a quick settings tile. Start recognition and get the result without launching the app.
+<b>歌曲資訊</b> - After a successful recognition, the app searches for lyrics and for links to the track on music services. Recognized tracks are kept in the library, where you can search them or mark them as favorites.
+<b>備份與設定</b> — 應用程式資料可以備份與恢復，且曲目可以匯出為 CSV 檔案。本應用程式也提供可視化選項以自訂行為與外觀。

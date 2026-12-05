@@ -1,10 +1,10 @@
-<b>Audile</b> är en app med öppen källkod för musikigenkänning som hjälper dig att snabbt och pålitligt identifiera musik som spelas runt omkring dig.
-Appen integrerar tjänsterna AudD, ACRCloud och Shazam för att identifiera låtar, och använder Odesli för att hämta ytterligare plattformsspecifika länkar till låtarna.
+<b>Audile</b> är en app med öppen källkod för musikidentifiering som hjälper dig att snabbt och träffsäkert hitta låtar som spelas i din närhet.
+Appen använder AudD, ACRCloud och Shazam för att identifiera låtar och Odesli för att hämta länkar till låten på olika musiktjänster.
 
 <b>Funktioner:</b>
 
-<b>Identifiering</b> – Med Audile kan du identifiera låtar med ett enda klick. Appen sparar inspelningen om internetanslutning saknas och identifieringsprocessen återupptas i så fall när du är online igen. Du kan anpassa hur appen ska agera vid misslyckad identifiering (t.ex. vid avsaknad av internet, inga träffar eller andra fel) i appens inställningar.
-<b>Användning i bakgrunden</b> – Använd appen smidigt via aviseringsfältet, widgeten på hemskärmen, den flytande knappen eller snabbinställningarna. Hantera identifieringsprocessen och få information om låten direkt utan att behöva öppna appen.
-<b>Information om låten</b> – När en låt har identifierats visar appen information såsom titel, artist, album, utgivningsår, skivomslag, låttext och länkar till låten på populära musiktjänster.
-<b>Bibliotek</b> – Alla identifierade låtar sparas i appens bibliotek. Du kan filtrera listan, skapa en samling med favoriter, söka efter låtar eller ta bort låtar.
-<b>Inställningar</b> – Audile erbjuder många olika alternativ för att anpassa beteende och utseende; dessa hittar du i appens inställningar.
+<b>Identifiering</b> – Identifiera en låt med ett tryck. Appen kan spela in ljud via mikrofonen eller direkt från enheten, även musik som spelas i hörlurar. Om du saknar internetanslutning kan inspelningen sparas och identifieringen göras när du är online igen.
+<b>Automatisk identifiering</b> – Appen kan identifiera musik i bakgrunden med jämna mellanrum och avisera dig när en låt hittas. Funktionen använder endast mikrofonen.
+<b>Användning i bakgrunden</b> – Använd appen via aviseringspanelen, en widget på startskärmen, en flytande knapp eller en ruta i snabbinställningarna. Starta en identifiering och se resultatet utan att öppna appen.
+<b>Låtinformation</b> – När en låt har identifierats söker appen efter låttext och länkar till låten på musiktjänster. Identifierade låtar sparas i biblioteket, där du kan söka bland dem och markera favoriter.
+<b>Säkerhetskopiering och inställningar</b> – Appdata kan säkerhetskopieras och återställas, och låtar kan exporteras till en CSV-fil. Du kan också anpassa appens funktioner och utseende med olika inställningar.
