@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.materialkolor.ktx.toColor
+import com.materialkolor.ktx.toHct
 
 val lightColorScheme = lightColorScheme(
     primary = md_theme_light_primary,
@@ -121,7 +123,29 @@ fun MusicRecognizerTheme(
     )
 }
 
-private fun ColorScheme.pureBlack() = copy(
-    surface = Color.Black,
-    background = Color.Black
-)
+/**
+ * Pure-black dark scheme. Background become black. The other surface roles keep
+ * their hue and chroma, and their tone drops by the original surface tone, so a step
+ * that was N tones above surface stays N tones above black.
+ */
+internal fun ColorScheme.pureBlack(): ColorScheme {
+    val surfaceTone = surface.toHct().tone
+    fun Color.reanchor(): Color {
+        if (surfaceTone == 0.0) return this
+        val hct = toHct()
+        return hct.withTone((hct.tone - surfaceTone).coerceIn(0.0, 100.0)).toColor()
+    }
+    return copy(
+        background = Color.Black,
+        surface = Color.Black,
+        surfaceDim = Color.Black,
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = surfaceContainerLow.reanchor(),
+        surfaceContainer = surfaceContainer.reanchor(),
+        surfaceContainerHigh = surfaceContainerHigh.reanchor(),
+        surfaceContainerHighest = surfaceContainerHighest.reanchor(),
+        surfaceBright = surfaceBright.reanchor(),
+        surfaceVariant = surfaceVariant.reanchor(),
+        outlineVariant = outlineVariant.reanchor(),
+    )
+}

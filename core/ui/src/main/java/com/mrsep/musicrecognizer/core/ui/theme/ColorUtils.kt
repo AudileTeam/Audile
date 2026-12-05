@@ -43,6 +43,7 @@ fun SwitchingMusicRecognizerTheme(
             } else {
                 dynamicColorScheme(
                     seedColor = seedColor,
+                    // materialkolor isAmoled only blacks surface and background.
                     isAmoled = false,
                     isDark = useDarkTheme,
                     style = style,
@@ -50,15 +51,14 @@ fun SwitchingMusicRecognizerTheme(
                     specVersion = ColorSpec.SpecVersion.SPEC_2021,
                 )
             }
-            val newBackgroundColor = when {
-                highContrastMode -> if (useDarkTheme) Color.Black else Color.White
-                usePureBlackForDarkTheme && useDarkTheme -> Color.Black
-                else -> return@derivedStateOf scheme
+            when {
+                useDarkTheme && (highContrastMode || usePureBlackForDarkTheme) -> scheme.pureBlack()
+                !useDarkTheme && highContrastMode -> scheme.copy(
+                    background = Color.White,
+                    surface = Color.White,
+                )
+                else -> scheme
             }
-            scheme.copy(
-                background = newBackgroundColor,
-                surface = newBackgroundColor
-            )
         }
     }
     MaterialTheme(
