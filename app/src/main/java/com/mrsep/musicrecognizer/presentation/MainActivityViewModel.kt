@@ -1,5 +1,6 @@
 package com.mrsep.musicrecognizer.presentation
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.annotation.concurrent.Immutable
 import javax.inject.Inject
 
 @HiltViewModel

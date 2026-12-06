@@ -1,8 +1,8 @@
 package com.mrsep.musicrecognizer.feature.library.presentation.model
 
+import androidx.compose.runtime.Immutable
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackPreview
 import java.time.Instant
-import javax.annotation.concurrent.Immutable
 
 @Immutable
 internal data class TrackUi(

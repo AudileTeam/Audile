@@ -1,6 +1,7 @@
 package com.mrsep.musicrecognizer.feature.track.presentation.track
 
 import android.annotation.SuppressLint
+import androidx.compose.runtime.Immutable
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionProvider
 import com.mrsep.musicrecognizer.core.domain.track.model.Lyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
@@ -11,7 +12,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import javax.annotation.concurrent.Immutable
 import kotlin.time.Duration
 
 @Immutable

@@ -1,5 +1,6 @@
 package com.mrsep.musicrecognizer.feature.track.presentation.track
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrsep.musicrecognizer.core.domain.preferences.ThemeMode
@@ -19,7 +20,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import javax.annotation.concurrent.Immutable
 
 @HiltViewModel(assistedFactory = TrackViewModel.Factory::class)
 internal class TrackViewModel @AssistedInject constructor(
