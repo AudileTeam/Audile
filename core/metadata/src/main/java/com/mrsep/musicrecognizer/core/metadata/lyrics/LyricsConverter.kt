@@ -9,8 +9,8 @@ import kotlin.time.Duration.Companion.seconds
 
 class LyricsConverter {
 
-    private val lineTimeTagPattern = """\[(\d{2}):(\d{2})(?:[.:](\d{2}))?]""".toRegex()
-    private val wordTimeTagPattern = """<\d{2}:\d{2}(?:[.:]\d{2})?>""".toRegex()
+    private val lineTimeTagPattern = """\[(\d{2}):(\d{2})(?:[.:](\d{1,3}))?]""".toRegex()
+    private val wordTimeTagPattern = """<\d{2}:\d{2}(?:[.:]\d{1,3})?>""".toRegex()
     private val metadataLinePattern = """^\[([^:]+):(.+)]$""".toRegex()
 
     fun parseFromString(input: String, parseMetadata: Boolean): SyncedLyricsWithMetadata? {
@@ -25,8 +25,8 @@ class LyricsConverter {
                     val match = lineTimeTagPattern.matchAt(trimmedLine, currentIndex) ?: break
                     val minutes = match.groups[1]!!.value.toInt()
                     val seconds = match.groups[2]!!.value.toInt()
-                    val hundredths = match.groups[3]?.value?.toInt() ?: 0
-                    val duration = (minutes * 60_000L + seconds * 1_000L + hundredths * 10L).milliseconds
+                    val fractionMillis = match.groups[3]?.value?.toFractionMillis() ?: 0
+                    val duration = (minutes * 60_000L + seconds * 1_000L + fractionMillis).milliseconds
                     timestamps.add(duration)
                     currentIndex = match.range.last + 1
                 }
@@ -49,6 +49,13 @@ class LyricsConverter {
         return lines.takeIf { it.hasMeaningfulContent && it.hasUniqueTimestamps }
             ?.apply { sortBy { it.timestamp } }
             ?.let { SyncedLyricsWithMetadata(metadata, it) }
+    }
+
+    // 1 digit is tenths, 2 is centiseconds, 3 is milliseconds.
+    private fun String.toFractionMillis(): Int = toInt() * when (length) {
+        1 -> 100
+        2 -> 10
+        else -> 1
     }
 
     // We can add support for enhanced LRC if we find a reliable source; drop words timestamps for now

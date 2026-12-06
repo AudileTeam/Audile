@@ -198,6 +198,33 @@ class LyricsConverterTest {
     }
 
     @Test
+    fun fractionalDigitsScaleToMilliseconds() {
+        val input = """
+        [00:01.5]One digit
+        [00:02.50]Two digits
+        [00:03.500]Three digits
+        [00:12:200]Colon milliseconds
+        [00:10.918]<00:10.450>Line <00:11.000>1
+        [00:34.918]Line 2
+        [01:02.222]Line 3
+        """.trimIndent()
+        val result = converter.parseFromString(input, parseMetadata = true)
+        val expected = SyncedLyricsWithMetadata(
+            metadata = emptyMap(),
+            lines = listOf(
+                SyncedLyrics.Line(1_500.milliseconds, "One digit"),
+                SyncedLyrics.Line(2_500.milliseconds, "Two digits"),
+                SyncedLyrics.Line(3_500.milliseconds, "Three digits"),
+                SyncedLyrics.Line(10_918.milliseconds, "Line 1"),
+                SyncedLyrics.Line(12_200.milliseconds, "Colon milliseconds"),
+                SyncedLyrics.Line(34_918.milliseconds, "Line 2"),
+                SyncedLyrics.Line(1.minutes + 2_222.milliseconds, "Line 3"),
+            )
+        )
+        result.shouldBe(expected)
+    }
+
+    @Test
     fun dropWordTimestamps() {
         val input = """
         [00:10:00] <00:10.45> Line <00:15:00>  1 
