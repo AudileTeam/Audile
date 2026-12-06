@@ -12,4 +12,5 @@ interface LyricsFetcher {
 enum class LyricsSource {
     LrcLib,
     Paxsenix,
+    KuGou,
 }

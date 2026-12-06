@@ -18,6 +18,7 @@ import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkResult
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsSource
+import com.mrsep.musicrecognizer.core.metadata.lyrics.kugou.KuGouLyricsFetcher
 import com.mrsep.musicrecognizer.core.metadata.lyrics.lrclib.LrcLibLyricsFetcher
 import com.mrsep.musicrecognizer.core.metadata.lyrics.paxsenix.PaxsenixLyricsFetcher
 import com.mrsep.musicrecognizer.feature.recognition.scheduler.TrackMetadataFetchManagerImpl.Companion.buildWorkTagForTrack
@@ -34,6 +35,7 @@ internal class LyricsFetchWorker @AssistedInject constructor(
     private val trackRepository: TrackRepository,
     private val lrcLibLyricsFetcher: LrcLibLyricsFetcher,
     private val paxsenixLyricsFetcher: PaxsenixLyricsFetcher,
+    private val kuGouLyricsFetcher: KuGouLyricsFetcher,
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
@@ -75,6 +77,7 @@ internal class LyricsFetchWorker @AssistedInject constructor(
         val enabledSources = listOf(
             LyricsSource.LrcLib,
             LyricsSource.Paxsenix,
+            LyricsSource.KuGou,
         )
         for (source in enabledSources) {
             if (source !in allowedSources) continue
@@ -102,6 +105,7 @@ internal class LyricsFetchWorker @AssistedInject constructor(
     private fun LyricsSource.fetcher(): LyricsFetcher = when (this) {
         LyricsSource.LrcLib -> lrcLibLyricsFetcher
         LyricsSource.Paxsenix -> paxsenixLyricsFetcher
+        LyricsSource.KuGou -> kuGouLyricsFetcher
     }
 
     companion object {
