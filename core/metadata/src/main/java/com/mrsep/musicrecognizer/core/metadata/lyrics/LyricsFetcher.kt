@@ -5,6 +5,11 @@ import com.mrsep.musicrecognizer.core.domain.track.model.Lyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.Track
 
 interface LyricsFetcher {
-
+    val source: LyricsSource
     suspend fun fetch(track: Track): NetworkResult<Lyrics?>
+}
+
+enum class LyricsSource {
+    LrcLib,
+    Paxsenix,
 }

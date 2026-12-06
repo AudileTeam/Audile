@@ -2,8 +2,6 @@ package com.mrsep.musicrecognizer.core.metadata.di
 
 import com.mrsep.musicrecognizer.core.metadata.artwork.ArtworkFetcher
 import com.mrsep.musicrecognizer.core.metadata.artwork.ArtworkFetcherImpl
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcherImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -14,10 +12,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface MetadataModule {
-
-    @Binds
-    @Singleton
-    fun bindLyricsFetcher(impl: LyricsFetcherImpl): LyricsFetcher
 
     @Binds
     @Singleton

@@ -1,4 +1,4 @@
-package com.mrsep.musicrecognizer.core.metadata.lyrics
+package com.mrsep.musicrecognizer.core.metadata.lyrics.lrclib
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

@@ -64,6 +64,8 @@ internal object NetworkModule {
             json(json)
             // ACRCloud returns json as text/plain
             register(ContentType.Text.Plain, KotlinxSerializationConverter(json))
+            // iTunes Search API returns json as text/javascript
+            register(ContentType.Text.JavaScript, KotlinxSerializationConverter(json))
             acceptHeaderMergeStrategy = ContentTypeMergeStrategy.SkipIfPresent
         }
         install(HttpTimeout) {

@@ -8,15 +8,11 @@ import com.mrsep.musicrecognizer.core.database.track.TrackEntity
 import com.mrsep.musicrecognizer.core.database.track.TrackPreviewTuple
 import com.mrsep.musicrecognizer.core.domain.preferences.FavoritesMode
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
-import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkError
-import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkResult
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
 import com.mrsep.musicrecognizer.core.domain.track.model.SearchResult
-import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.Track
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackDataField
 import com.mrsep.musicrecognizer.core.domain.track.model.TrackPreview
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.*
@@ -27,7 +23,6 @@ import kotlin.collections.map
 internal class TrackRepositoryImpl @Inject constructor(
     @ApplicationScope private val appScope: CoroutineScope,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-    private val lyricsFetcher: LyricsFetcher,
     private val storeLock: PersistentStoreLock,
     database: ApplicationDatabase
 ) : TrackRepository {
@@ -143,29 +138,6 @@ internal class TrackRepositoryImpl @Inject constructor(
         return trackDao.getTracksFlow(favoritesMode)
             .map { list -> list.map(TrackEntity::toDomain) }
             .flowOn(ioDispatcher)
-    }
-
-    override suspend fun fetchAndUpdateLyrics(
-        trackId: String
-    ): NetworkResult<Unit> = withContext(ioDispatcher) {
-        // Null if track was not found or was deleted in process
-        val track = getTrackFlow(trackId).first() ?: return@withContext NetworkResult.Success(Unit)
-
-        when (val result = lyricsFetcher.fetch(track)) {
-            is NetworkResult.Success -> {
-                result.data?.let { lyrics ->
-                    withStoreWrite {
-                        trackDao.setLyrics(
-                            trackId,
-                            lyrics = lyrics.toDbLyricsData(),
-                            isSynced = lyrics is SyncedLyrics
-                        )
-                    }
-                }
-                NetworkResult.Success(Unit)
-            }
-            is NetworkError -> result
-        }
     }
 
     private suspend fun <T> withStoreWrite(block: suspend () -> T): T =
