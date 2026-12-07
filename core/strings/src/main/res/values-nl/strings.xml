@@ -404,4 +404,8 @@
     <string name="about_pref_title_translations">Vertalingen</string>
     <string name="about_pref_subtitle_translations">Help mee de app in jouw taal te vertalen</string>
     <string name="scroll_to_top">Naar boven gaan</string>
+    <string name="pref_subtitle_no_lyrics_sources">Geen</string>
+    <string name="lyrics_sources_dialog_message">Ingeschakelde bronnen worden in deze volgorden gezocht tot de eerste liedtekst is gevonden</string>
+    <string name="pref_title_lyrics_sources">Liedtekstbronnen</string>
+    <string name="lyrics_sources_dialog_title">Liedtekstbronnen</string>
 </resources>
