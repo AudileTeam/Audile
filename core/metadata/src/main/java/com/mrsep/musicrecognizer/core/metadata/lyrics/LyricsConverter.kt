@@ -1,6 +1,5 @@
 package com.mrsep.musicrecognizer.core.metadata.lyrics
 
-import android.annotation.SuppressLint
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -9,97 +8,189 @@ import kotlin.time.Duration.Companion.seconds
 
 class LyricsConverter {
 
-    private val lineTimeTagPattern = """\[(\d{2}):(\d{2})(?:[.:](\d{1,3}))?]""".toRegex()
-    private val wordTimeTagPattern = """<\d{2}:\d{2}(?:[.:]\d{1,3})?>""".toRegex()
-    private val metadataLinePattern = """^\[([^:]+):(.+)]$""".toRegex()
-
     fun parseFromString(input: String, parseMetadata: Boolean): SyncedLyricsWithMetadata? {
-        val lines = mutableListOf<SyncedLyrics.Line>()
+        val parsedLines = mutableListOf<SyncedLyrics.Line>()
         val metadata = mutableMapOf<String, String>()
-        input.lines()
-            .mapNotNull { line -> line.trim().takeIf { it.isNotBlank() } }
-            .forEach { trimmedLine ->
-                val timestamps = mutableListOf<Duration>()
-                var currentIndex = 0
-                while (true) {
-                    val match = lineTimeTagPattern.matchAt(trimmedLine, currentIndex) ?: break
-                    val minutes = match.groups[1]!!.value.toInt()
-                    val seconds = match.groups[2]!!.value.toInt()
-                    val fractionMillis = match.groups[3]?.value?.toFractionMillis() ?: 0
-                    val duration = (minutes * 60_000L + seconds * 1_000L + fractionMillis).milliseconds
-                    timestamps.add(duration)
-                    currentIndex = match.range.last + 1
+        val seenTimestamps = hashSetOf<Duration>()
+
+        for (rawLine in input.lineSequence()) {
+            val line = rawLine.trim()
+            if (line.isEmpty()) continue
+            val tags = readLeadingTimeTags(line)
+            if (tags != null) {
+                val content = line.substring(tags.last().endIndex).stripWordTimeTags().trim()
+                for ((timestamp) in tags) {
+                    if (!seenTimestamps.add(timestamp)) return null
+                    parsedLines.add(SyncedLyrics.Line(timestamp, content))
                 }
-                if (currentIndex != 0 && timestamps.isNotEmpty()) {
-                    val content = trimmedLine.substring(currentIndex)
-                        .removeEnhancedTimeTags().trim()
-                    val taggedLines = timestamps.map { duration ->
-                        SyncedLyrics.Line(timestamp = duration, content = content)
-                    }
-                    lines.addAll(taggedLines)
-                } else if (parseMetadata) {
-                    val matchResult = metadataLinePattern.matchEntire(trimmedLine) ?: return@forEach
-                    val key = matchResult.groups[1]!!.value.trim().lowercase()
-                    val value = matchResult.groups[2]!!.value.trim()
-                    if (key.isNotEmpty() && value.isNotEmpty()) {
-                        metadata[key] = value
-                    }
-                }
+            } else if (parseMetadata) {
+                readMetadataEntry(line)?.let { (key, value) -> metadata[key] = value }
             }
-        return lines.takeIf { it.hasMeaningfulContent && it.hasUniqueTimestamps }
-            ?.apply { sortBy { it.timestamp } }
-            ?.let { SyncedLyricsWithMetadata(metadata, it) }
+        }
+
+        if (parsedLines.none { it.content.isNotBlank() }) return null
+        parsedLines.sortBy { it.timestamp }
+        return SyncedLyricsWithMetadata(metadata, parsedLines)
     }
-
-    // 1 digit is tenths, 2 is centiseconds, 3 is milliseconds.
-    private fun String.toFractionMillis(): Int = toInt() * when (length) {
-        1 -> 100
-        2 -> 10
-        else -> 1
-    }
-
-    // We can add support for enhanced LRC if we find a reliable source; drop words timestamps for now
-    private fun String.removeEnhancedTimeTags(): String = when {
-        contains(wordTimeTagPattern) -> replace(wordTimeTagPattern, " ")
-            .replace("\\s{2,}".toRegex(), " ")
-        else -> this
-    }
-
-    private val List<SyncedLyrics.Line>.hasMeaningfulContent get() =
-        isNotEmpty() && any { it.content.isNotBlank() }
-
-    private val List<SyncedLyrics.Line>.hasUniqueTimestamps get() =
-        size == map { it.timestamp }.toSet().size
-
 
     fun formatToString(lyrics: SyncedLyricsWithMetadata, formatMetadata: Boolean): String {
         val output = StringBuilder()
         if (formatMetadata) {
-            lyrics.metadata.forEach { (tag, value) ->
-                output.appendLine("[$tag:$value]")
+            for ((tag, value) in lyrics.metadata) {
+                output.append('[').append(tag).append(':').append(value).appendLine("]")
             }
         }
-        lyrics.lines
-            .filter { it.timestamp in Duration.ZERO..5_999_990.milliseconds }
+        val lines = lyrics.lines
+            .filter { it.timestamp in Duration.ZERO..5_999_999.milliseconds }
             .sortedBy { it.timestamp }
-            .groupByTo(LinkedHashMap()) { it.content }
-            .forEach { (content, lines) ->
-                val timeTags = lines
-                    .map { it.timestamp }
-                    .sorted()
-                    .joinToString("") { it.toLrcTimeTag() }
-                output.appendLine("$timeTags$content")
-            }
+            .groupBy { it.content }
+        for ((content, group) in lines) {
+            for ((timestamp) in group) output.appendLrcTimeTag(timestamp)
+            output.appendLine(content)
+        }
         return output.toString().trim()
     }
 
-    @SuppressLint("DefaultLocale")
-    private fun Duration.toLrcTimeTag(): String {
-        return toComponents { minutes, seconds, nanoseconds ->
-            val hundredths = (nanoseconds / 10_000_000L).toInt()
-            String.format("[%02d:%02d.%02d]", minutes, seconds, hundredths)
+    private fun readLeadingTimeTags(line: String): List<ParsedTime>? {
+        val tags = mutableListOf<ParsedTime>()
+        var index = 0
+        while (true) {
+            val tag = readLineTimeTag(line, index) ?: break
+            tags += tag
+            index = tag.endIndex
         }
+        return tags.takeIf { it.isNotEmpty() }
     }
+
+    private fun readLineTimeTag(text: String, start: Int): ParsedTime? {
+        if (start >= text.length || text[start] != '[') return null
+        val time = readTime(text, start + 1) ?: return null
+        if (time.endIndex >= text.length || text[time.endIndex] != ']') return null
+        return ParsedTime(time.timestamp, time.endIndex + 1)
+    }
+
+    // We can add support for enhanced LRC if we find a reliable source. Drop word timestamps for now.
+    private fun String.stripWordTimeTags(): String {
+        if (indexOf('<') < 0) return this
+        val stripped = StringBuilder(length)
+        var index = 0
+        var removedAny = false
+        while (index < length) {
+            val tagEnd = endOfWordTimeTag(index)
+            if (tagEnd != null) {
+                stripped.append(' ')
+                index = tagEnd
+                removedAny = true
+            } else {
+                stripped.append(this[index])
+                index++
+            }
+        }
+        if (!removedAny) return this
+        return stripped.collapseWhitespaceRuns()
+    }
+
+    private fun String.endOfWordTimeTag(start: Int): Int? {
+        if (start >= length || this[start] != '<') return null
+        val time = readTime(this, start + 1) ?: return null
+        if (time.endIndex >= length || this[time.endIndex] != '>') return null
+        return time.endIndex + 1
+    }
+
+    private fun readTime(text: String, start: Int): ParsedTime? {
+        val minutes = readTwoDigits(text, start) ?: return null
+        var index = start + 2
+        if (index >= text.length || text[index] != ':') return null
+        val seconds = readTwoDigits(text, index + 1) ?: return null
+        index += 3
+        var fractionMillis = 0
+        if (index < text.length && (text[index] == '.' || text[index] == ':')) {
+            index++
+            val fractionStart = index
+            var value = 0
+            while (index < text.length && index - fractionStart < 3 && text[index] in '0'..'9') {
+                value = value * 10 + (text[index] - '0')
+                index++
+            }
+            val digits = index - fractionStart
+            if (digits == 0) return null
+            // One more digit means the tag does not match, do not keep the first three.
+            if (index < text.length && text[index] in '0'..'9') return null
+            // 1 digit is tenths, 2 is centiseconds, 3 is milliseconds.
+            fractionMillis = when (digits) {
+                1 -> value * 100
+                2 -> value * 10
+                else -> value
+            }
+        }
+        val timestamp = (minutes * 60_000L + seconds * 1_000L + fractionMillis).milliseconds
+        return ParsedTime(timestamp, index)
+    }
+
+    private fun readTwoDigits(text: String, start: Int): Int? {
+        if (start + 1 >= text.length) return null
+        val tens = text[start]
+        val ones = text[start + 1]
+        if (tens !in '0'..'9' || ones !in '0'..'9') return null
+        return (tens - '0') * 10 + (ones - '0')
+    }
+
+    private fun readMetadataEntry(line: String): Pair<String, String>? {
+        if (line.length < 4 || line.first() != '[' || line.last() != ']') return null
+        val colon = line.indexOf(':', startIndex = 1)
+        if (colon <= 1 || colon >= line.lastIndex) return null
+        val key = line.substring(1, colon).trim().lowercase()
+        val value = line.substring(colon + 1, line.lastIndex).trim()
+        if (key.isEmpty() || value.isEmpty()) return null
+        return key to value
+    }
+
+    private fun StringBuilder.collapseWhitespaceRuns(): String {
+        val collapsed = StringBuilder(length)
+        var index = 0
+        while (index < length) {
+            val character = this[index]
+            if (!character.isWhitespace()) {
+                collapsed.append(character)
+                index++
+                continue
+            }
+            var end = index + 1
+            while (end < length && this[end].isWhitespace()) end++
+            if (end - index == 1) collapsed.append(character) else collapsed.append(' ')
+            index = end
+        }
+        return collapsed.toString()
+    }
+
+    private fun StringBuilder.appendLrcTimeTag(timestamp: Duration) {
+        val millis = timestamp.inWholeMilliseconds
+        append('[')
+        appendTwoDigits((millis / 60_000).toInt())
+        append(':')
+        appendTwoDigits(((millis / 1_000) % 60).toInt())
+        append('.')
+        val fractionMillis = (millis % 1_000).toInt()
+        if (fractionMillis % 10 == 0) {
+            appendTwoDigits(fractionMillis / 10)
+        } else {
+            appendThreeDigits(fractionMillis)
+        }
+        append(']')
+    }
+
+    private fun StringBuilder.appendTwoDigits(value: Int) {
+        append('0' + value / 10)
+        append('0' + value % 10)
+    }
+
+    private fun StringBuilder.appendThreeDigits(value: Int) {
+        append('0' + value / 100)
+        append('0' + (value / 10) % 10)
+        append('0' + value % 10)
+    }
+
+    private data class ParsedTime(val timestamp: Duration, val endIndex: Int)
 }
 
 data class SyncedLyricsWithMetadata(

@@ -1,19 +1,14 @@
 package com.mrsep.musicrecognizer.core.metadata.lyrics
 
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
+import io.kotest.matchers.nulls.shouldBeNull
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
 import org.junit.Test
-import org.junit.runner.RunWith
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-import io.kotest.matchers.nulls.shouldBeNull
-import io.kotest.matchers.nulls.shouldNotBeNull
-import io.kotest.matchers.shouldBe
-
-// It's better to use instrumented tests as Android’s regex engine is differ
-@RunWith(AndroidJUnit4::class)
 class LyricsConverterTest {
 
     private val converter = LyricsConverter()
@@ -401,6 +396,38 @@ class LyricsConverterTest {
         val expected = "[00:00.00]"
         val result = converter.formatToString(input, formatMetadata = false)
         result.shouldBe(expected)
+    }
+
+    @Test
+    fun formatMillisecondPrecision() {
+        val input = SyncedLyricsWithMetadata(
+            metadata = emptyMap(),
+            lines = listOf(
+                SyncedLyrics.Line(560.milliseconds, "Hundredths"),
+                SyncedLyrics.Line(565.milliseconds, "Milliseconds"),
+                SyncedLyrics.Line(1_999.milliseconds, "Not truncated"),
+            )
+        )
+        val expected = """
+        [00:00.56]Hundredths
+        [00:00.565]Milliseconds
+        [00:01.999]Not truncated
+        """.trimIndent()
+        converter.formatToString(input, formatMetadata = false).shouldBe(expected)
+    }
+
+    @Test
+    fun roundTripMillisecondPrecision() {
+        val input = SyncedLyricsWithMetadata(
+            metadata = emptyMap(),
+            lines = listOf(
+                SyncedLyrics.Line(560.milliseconds, "Hundredths"),
+                SyncedLyrics.Line(565.milliseconds, "Milliseconds"),
+                SyncedLyrics.Line(5_999_999.milliseconds, "Last"),
+            )
+        )
+        val formatted = converter.formatToString(input, formatMetadata = false)
+        converter.parseFromString(formatted, parseMetadata = false).shouldBe(input)
     }
     //endregion
 }
