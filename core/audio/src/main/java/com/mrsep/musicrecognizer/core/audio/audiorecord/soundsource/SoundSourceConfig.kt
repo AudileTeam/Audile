@@ -20,11 +20,7 @@ internal class SoundSourceConfig(
 }
 
 internal fun AudioFormat.frameSizeInBytes(): Int {
-    val bytesPerSample = when (encoding) {
-        AudioFormat.ENCODING_PCM_16BIT -> 2
-        AudioFormat.ENCODING_PCM_FLOAT -> 4
-        else -> error("Unsupported PCM encoding: $encoding")
-    }
+    check(encoding == AudioFormat.ENCODING_PCM_16BIT) { "Unsupported PCM encoding: $encoding" }
     check(channelCount != 0)
-    return bytesPerSample * channelCount
+    return 2 * channelCount
 }

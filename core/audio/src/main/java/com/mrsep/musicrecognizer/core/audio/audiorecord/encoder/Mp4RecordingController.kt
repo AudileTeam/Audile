@@ -1,6 +1,5 @@
 package com.mrsep.musicrecognizer.core.audio.audiorecord.encoder
 
-import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
@@ -241,7 +240,6 @@ internal class Mp4RecordingController(
             }
             codec.setCallback(callback, AudioEncoderHandler)
             codec.configure(mediaFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-//            checkFloatEncodingSupport()
             codec.start()
             schemeFinished.await() // awaitCancellation()
         } catch (e: Exception) {
@@ -253,22 +251,6 @@ internal class Mp4RecordingController(
             codecRef?.release()
             muxers.forEach { (_, muxer) -> muxer.release() }
             channel.close()
-        }
-    }
-
-    // This check is recommended by the documentation
-    // But it turned out that sometimes the codec works well, although the check shows no support
-    @Suppress("unused")
-    private fun checkFloatEncodingSupport(sourceFormat: AudioFormat, codecFormat: MediaFormat) {
-        if (sourceFormat.encoding == AudioFormat.ENCODING_PCM_FLOAT) {
-            val isCodecConfiguredWithPcmFloat = try {
-                codecFormat.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
-            } catch (e: NullPointerException) {
-                false
-            }
-            check(isCodecConfiguredWithPcmFloat) {
-                "Configured mediaCodec doesn't support float PCM encoding on this device"
-            }
         }
     }
 

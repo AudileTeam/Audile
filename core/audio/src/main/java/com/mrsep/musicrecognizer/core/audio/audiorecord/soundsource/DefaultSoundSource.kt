@@ -3,7 +3,6 @@ package com.mrsep.musicrecognizer.core.audio.audiorecord.soundsource
 import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioFormat
 import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -77,36 +76,16 @@ internal class DefaultSoundSource(
             var nextFrameIndex = 0L
 
             while (true) {
-                val pcmChunk = when (params.audioFormat.encoding) {
-                    AudioFormat.ENCODING_PCM_16BIT -> {
-                        ByteArray(params.chunkSize).apply {
-                            val read = audioRecord.read(
-                                this,
-                                0,
-                                this.size,
-                                AudioRecord.READ_BLOCKING
-                            )
-                            check(read >= 0) { "AudioRecord returned error code ($read)" }
-                            check(read == size) { "AudioRecord read $read bytes, expected $size" }
-                            soundLevelMeter.processNewChunk(this.toShortArray())
-                        }
-                    }
-
-                    AudioFormat.ENCODING_PCM_FLOAT -> {
-                        FloatArray(params.chunkSize / Float.SIZE_BYTES).apply {
-                            val read = audioRecord.read(
-                                this,
-                                0,
-                                this.size,
-                                AudioRecord.READ_BLOCKING
-                            )
-                            check(read >= 0) { "AudioRecord returned error code ($read)" }
-                            check(read == size) { "AudioRecord read $read floats, expected $size" }
-                            soundLevelMeter.processNewChunk(this)
-                        }.toByteArray()
-                    }
-
-                    else -> error("Unsupported encoding")
+                val pcmChunk = ByteArray(params.chunkSize).apply {
+                    val read = audioRecord.read(
+                        this,
+                        0,
+                        this.size,
+                        AudioRecord.READ_BLOCKING
+                    )
+                    check(read >= 0) { "AudioRecord returned error code ($read)" }
+                    check(read == size) { "AudioRecord read $read bytes, expected $size" }
+                    soundLevelMeter.processNewChunk(this.toShortArray())
                 }
                 val chunk = PcmChunk(
                     data = pcmChunk,

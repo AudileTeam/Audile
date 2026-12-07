@@ -35,10 +35,6 @@ internal class SoundLevelMeter(
         chunkEnergyChannel.trySend(pcmChunk.calculateChunkEnergy())
     }
 
-    fun processNewChunk(pcmChunk: FloatArray) {
-        chunkEnergyChannel.trySend(pcmChunk.calculateChunkEnergy())
-    }
-
     val soundLevel: StateFlow<Float> = if (params != null) {
         chunkEnergyChannel.receiveAsFlow()
             .transformEnergyToRMS(
@@ -62,7 +58,6 @@ internal class SoundLevelMeter(
 
 
     private fun ShortArray.calculateChunkEnergy() = sumOf { value -> (value / 32768.0).pow(2) }
-    private fun FloatArray.calculateChunkEnergy() = sumOf { value -> value.toDouble().pow(2) }
 
     private fun Flow<Double>.transformEnergyToRMS(movingWindowSizeChunks: Int, samplesPerChunk: Int) = flow {
         val window = ArrayDeque<Double>(movingWindowSizeChunks)
