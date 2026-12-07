@@ -21,6 +21,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrsep.musicrecognizer.core.common.util.getDefaultVibrator
+import com.mrsep.musicrecognizer.core.domain.preferences.LyricsSourcePreference
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionProvider
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
 import com.mrsep.musicrecognizer.core.ui.components.LoadingStub
@@ -285,6 +286,21 @@ internal fun PreferencesScreen(
                                 onDismissClick = { showServicesDialog = false }
                             )
                         }
+                        var showLyricsSourcesDialog by rememberSaveable { mutableStateOf(false) }
+                        val lyricsSources = uiState.preferences.lyricsSources
+                        PreferenceClickableItem(
+                            title = stringResource(StringsR.string.pref_title_lyrics_sources),
+                            subtitle = lyricsSources.enabledSourcesSubtitle(),
+                            onItemClick = { showLyricsSourcesDialog = true }
+                        )
+                        if (showLyricsSourcesDialog) {
+                            LyricsSourcesDialog(
+                                modifier = Modifier.widthIn(max = dialogWidth),
+                                lyricsSources = lyricsSources,
+                                onLyricsSourcesChanged = viewModel::setLyricsSources,
+                                onDismissClick = { showLyricsSourcesDialog = false }
+                            )
+                        }
                     }
                     HorizontalDivider(modifier = Modifier.alpha(0.2f))
                     Spacer(Modifier.height(16.dp))
@@ -340,5 +356,19 @@ private fun List<MusicService>.getEnumerationForSubtitle(limit: Int) = when (siz
         val limited = take(limit)
             .map { service -> stringResource(service.titleId()) }.joinToString(", ")
         stringResource(StringsR.string.pref_subtitle_format_more_services, limited, size - limit)
+    }
+}
+
+@Composable
+private fun List<LyricsSourcePreference>.enabledSourcesSubtitle(): String {
+    val titles = filter { it.enabled }.map { it.source.title() }
+    return when (titles.size) {
+        0 -> stringResource(StringsR.string.pref_subtitle_no_lyrics_sources)
+        in 1..3 -> titles.joinToString(", ")
+        else -> stringResource(
+            StringsR.string.pref_subtitle_format_more_services,
+            titles.take(3).joinToString(", "),
+            titles.size - 3,
+        )
     }
 }

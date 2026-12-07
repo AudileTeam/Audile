@@ -4,6 +4,8 @@ import android.os.Build
 import com.mrsep.musicrecognizer.core.datastore.AudioCaptureModeProto
 import com.mrsep.musicrecognizer.core.datastore.AutoBackupErrorTypeProto
 import com.mrsep.musicrecognizer.core.datastore.AutoBackupResultProto
+import com.mrsep.musicrecognizer.core.datastore.LyricsSourcePreferenceProto
+import com.mrsep.musicrecognizer.core.datastore.LyricsSourceProto
 import com.mrsep.musicrecognizer.core.datastore.MusicServiceProto
 import com.mrsep.musicrecognizer.core.datastore.RecognitionProviderProto
 import com.mrsep.musicrecognizer.core.datastore.ScreenSideProto
@@ -20,6 +22,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.FallbackPolicy
 import com.mrsep.musicrecognizer.core.domain.preferences.FavoritesMode
 import com.mrsep.musicrecognizer.core.domain.preferences.FontSize
 import com.mrsep.musicrecognizer.core.domain.preferences.HapticFeedback
+import com.mrsep.musicrecognizer.core.domain.preferences.LyricsSourcePreference
 import com.mrsep.musicrecognizer.core.domain.preferences.LyricsStyle
 import com.mrsep.musicrecognizer.core.domain.preferences.OrderBy
 import com.mrsep.musicrecognizer.core.domain.preferences.ScreenSide
@@ -29,6 +32,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.ThemeMode
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
 import com.mrsep.musicrecognizer.core.domain.preferences.UserPreferences
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionProvider
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
 import java.time.Instant
 
@@ -108,6 +112,9 @@ internal fun UserPreferencesProto.toDomain() = UserPreferences(
         isHighContrast = lyricsStyle.isHighContrast,
         alignToStart = lyricsStyle.alignToStart
     ),
+    lyricsSources = LyricsSourcePreference.normalize(
+        lyricsSourcesList.mapNotNull(LyricsSourcePreferenceProto::toDomain)
+    ),
     trackFilter = TrackFilter(
         favoritesMode = when (trackFilter.favoritesMode) {
             UserPreferencesProto.FavoritesModeProto.ALL -> FavoritesMode.All
@@ -167,6 +174,16 @@ internal fun UserPreferencesProto.toDomain() = UserPreferences(
     autoBackupConsecutiveFailures = autoBackupConsecutiveFailures,
     allowQueueOnLowBattery = allowQueueOnLowBattery,
 )
+
+internal fun LyricsSourcePreferenceProto.toDomain(): LyricsSourcePreference? {
+    val lyricsSource = when (source) {
+        LyricsSourceProto.LrcLib -> LyricsSource.LrcLib
+        LyricsSourceProto.Paxsenix -> LyricsSource.Paxsenix
+        LyricsSourceProto.KuGou -> LyricsSource.KuGou
+        LyricsSourceProto.UNRECOGNIZED -> return null
+    }
+    return LyricsSourcePreference(lyricsSource, enabled)
+}
 
 internal fun AudioCaptureModeProto.toDomain() = when (this) {
     AudioCaptureModeProto.Unspecified -> AudioCaptureMode.Microphone

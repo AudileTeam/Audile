@@ -310,7 +310,7 @@ internal class AutoRecognitionInteractorImpl @Inject constructor(
         if (preferences.requiredMusicServices.any { it !in saved.trackLinks }) {
             trackMetadataFetchManager.enqueueTrackLinksFetcher(saved.id)
         }
-        if (saved.lyrics == null) {
+        if (saved.lyrics == null && preferences.lyricsSources.any { it.enabled }) {
             trackMetadataFetchManager.enqueueLyricsFetcher(saved.id)
         }
         val savedPlaying = playing.copy(trackId = saved.id)

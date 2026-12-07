@@ -5,6 +5,7 @@ import com.mrsep.musicrecognizer.core.datastore.AutoBackupErrorTypeProto
 import com.mrsep.musicrecognizer.core.datastore.autoBackupFailureProto
 import com.mrsep.musicrecognizer.core.datastore.autoBackupResultProto
 import com.mrsep.musicrecognizer.core.datastore.autoBackupSuccessProto
+import com.mrsep.musicrecognizer.core.datastore.LyricsSourceProto
 import com.mrsep.musicrecognizer.core.datastore.MusicServiceProto
 import com.mrsep.musicrecognizer.core.datastore.RecognitionProviderProto
 import com.mrsep.musicrecognizer.core.datastore.ScreenSideProto
@@ -20,6 +21,7 @@ import com.mrsep.musicrecognizer.core.datastore.UserPreferencesProtoKt.hapticFee
 import com.mrsep.musicrecognizer.core.datastore.UserPreferencesProtoKt.lyricsStyleProto
 import com.mrsep.musicrecognizer.core.datastore.UserPreferencesProtoKt.trackFilterProto
 import com.mrsep.musicrecognizer.core.datastore.acrCloudConfigProto
+import com.mrsep.musicrecognizer.core.datastore.lyricsSourcePreferenceProto
 import com.mrsep.musicrecognizer.core.domain.preferences.AcrCloudConfig
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
 import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupError
@@ -29,6 +31,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.FallbackPolicy
 import com.mrsep.musicrecognizer.core.domain.preferences.FavoritesMode
 import com.mrsep.musicrecognizer.core.domain.preferences.FontSize
 import com.mrsep.musicrecognizer.core.domain.preferences.HapticFeedback
+import com.mrsep.musicrecognizer.core.domain.preferences.LyricsSourcePreference
 import com.mrsep.musicrecognizer.core.domain.preferences.LyricsStyle
 import com.mrsep.musicrecognizer.core.domain.preferences.OrderBy
 import com.mrsep.musicrecognizer.core.domain.preferences.ScreenSide
@@ -37,6 +40,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.SortBy
 import com.mrsep.musicrecognizer.core.domain.preferences.ThemeMode
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionProvider
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
 
 internal fun RecognitionProvider.toProto() = when (this) {
@@ -88,6 +92,17 @@ internal fun MusicService.toProto() = when (this) {
     MusicService.YandexMusic -> MusicServiceProto.YandexMusic
     MusicService.Youtube -> MusicServiceProto.Youtube
     MusicService.YoutubeMusic -> MusicServiceProto.YoutubeMusic
+}
+
+internal fun LyricsSource.toProto() = when (this) {
+    LyricsSource.LrcLib -> LyricsSourceProto.LrcLib
+    LyricsSource.Paxsenix -> LyricsSourceProto.Paxsenix
+    LyricsSource.KuGou -> LyricsSourceProto.KuGou
+}
+
+internal fun LyricsSourcePreference.toProto() = lyricsSourcePreferenceProto {
+    source = this@toProto.source.toProto()
+    enabled = this@toProto.enabled
 }
 
 internal fun LyricsStyle.toProto() = lyricsStyleProto {

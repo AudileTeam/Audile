@@ -27,6 +27,7 @@ interface PreferencesRepository {
     suspend fun setArtworkBasedThemeEnabled(value: Boolean)
     suspend fun setRequiredMusicServices(services: List<MusicService>)
     suspend fun setLyricsStyle(value: LyricsStyle)
+    suspend fun setLyricsSources(sources: List<LyricsSourcePreference>)
     suspend fun setTrackFilter(value: TrackFilter)
     suspend fun setHapticFeedback(value: HapticFeedback)
     suspend fun setUseGridForLibrary(value: Boolean)

@@ -275,6 +275,10 @@
     <string name="music_services_links_dialog">Choose the services for which you would like to see track links:</string>
     <string name="music_services_links_extra_lookup">Enable only the ones you use. Some add an extra lookup after each recognition.</string>
     <string name="music_services_links_order">Buttons on the track screen are shown in this order.</string>
+    <string name="pref_title_lyrics_sources">Lyrics sources</string>
+    <string name="lyrics_sources_dialog_title">Lyrics sources</string>
+    <string name="lyrics_sources_dialog_message">Enabled sources are searched in this order until the first lyrics are found</string>
+    <string name="pref_subtitle_no_lyrics_sources">None</string>
     <string name="pref_group_misc">Misc</string>
     <string name="pref_title_vibration_feedback">Vibration feedback</string>
     <string name="vibration_feedback_dialog_title">Vibration</string>

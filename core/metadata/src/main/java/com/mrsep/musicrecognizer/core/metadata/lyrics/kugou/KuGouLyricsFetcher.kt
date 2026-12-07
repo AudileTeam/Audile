@@ -4,13 +4,13 @@ import com.mrsep.musicrecognizer.core.common.di.IoDispatcher
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkError
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkResult
 import com.mrsep.musicrecognizer.core.domain.track.model.Lyrics
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.domain.track.model.PlainLyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.Track
 import com.mrsep.musicrecognizer.core.metadata.getJson
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsConverter
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsSource
 import com.mrsep.musicrecognizer.core.metadata.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.parameter

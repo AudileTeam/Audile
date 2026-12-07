@@ -23,6 +23,7 @@ data class UserPreferences(
     val dynamicColorsEnabled: Boolean,
     val artworkBasedThemeEnabled: Boolean,
     val lyricsStyle: LyricsStyle,
+    val lyricsSources: List<LyricsSourcePreference>,
     val trackFilter: TrackFilter,
     val hapticFeedback: HapticFeedback,
     val useGridForLibrary: Boolean,

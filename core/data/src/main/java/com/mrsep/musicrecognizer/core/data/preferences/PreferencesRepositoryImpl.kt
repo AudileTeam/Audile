@@ -15,6 +15,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupPreferences
 import com.mrsep.musicrecognizer.core.domain.preferences.AutoBackupResult
 import com.mrsep.musicrecognizer.core.domain.preferences.FallbackPolicy
 import com.mrsep.musicrecognizer.core.domain.preferences.HapticFeedback
+import com.mrsep.musicrecognizer.core.domain.preferences.LyricsSourcePreference
 import com.mrsep.musicrecognizer.core.domain.preferences.LyricsStyle
 import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.preferences.SnappedWindowPosition
@@ -22,6 +23,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.ThemeMode
 import com.mrsep.musicrecognizer.core.domain.preferences.TrackFilter
 import com.mrsep.musicrecognizer.core.domain.preferences.UserPreferences
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionProvider
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -125,6 +127,17 @@ internal class PreferencesRepositoryImpl @Inject constructor(
 
     override suspend fun setLyricsStyle(value: LyricsStyle) {
         safeWriter { lyricsStyle = value.toProto() }
+    }
+
+    override suspend fun setLyricsSources(sources: List<LyricsSourcePreference>) {
+        val uniqueSources = sources.map { it.source }.toSet()
+        check(uniqueSources.size == sources.size && uniqueSources == LyricsSource.entries.toSet()) {
+            "Lyrics sources must contain each source once"
+        }
+        safeWriter {
+            lyricsSources.clear()
+            lyricsSources.addAll(sources.map(LyricsSourcePreference::toProto))
+        }
     }
 
     override suspend fun setTrackFilter(value: TrackFilter) {

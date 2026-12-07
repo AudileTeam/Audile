@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "com.mrsep.musicrecognizer.core.datastore";
+option java_multiple_files = true;
+
+enum LyricsSourceProto {
+    LrcLib = 0;
+    Paxsenix = 1;
+    KuGou = 2;
+}
+
+message LyricsSourcePreferenceProto {
+    LyricsSourceProto source = 1;
+    bool enabled = 2;
+}

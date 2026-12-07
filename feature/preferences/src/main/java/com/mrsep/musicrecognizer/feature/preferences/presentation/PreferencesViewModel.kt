@@ -8,6 +8,7 @@ import com.mrsep.musicrecognizer.core.domain.preferences.AuddConfig
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
 import com.mrsep.musicrecognizer.core.domain.preferences.FallbackPolicy
 import com.mrsep.musicrecognizer.core.domain.preferences.HapticFeedback
+import com.mrsep.musicrecognizer.core.domain.preferences.LyricsSourcePreference
 import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.preferences.ThemeMode
 import com.mrsep.musicrecognizer.core.domain.preferences.UserPreferences
@@ -112,6 +113,12 @@ internal class PreferencesViewModel @Inject constructor(
     fun setRequiredMusicServices(services: List<MusicService>) {
         viewModelScope.launch {
             preferencesRepository.setRequiredMusicServices(services)
+        }
+    }
+
+    fun setLyricsSources(sources: List<LyricsSourcePreference>) {
+        viewModelScope.launch {
+            preferencesRepository.setLyricsSources(sources)
         }
     }
 

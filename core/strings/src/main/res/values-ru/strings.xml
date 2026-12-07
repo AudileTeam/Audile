@@ -250,6 +250,10 @@
     <string name="music_services_links_dialog">Выберите сервисы, для которых вы бы хотели видеть трек-ссылки:</string>
     <string name="music_services_links_extra_lookup">Включайте только нужные сервисы. Некоторые добавляют дополнительный поиск после распознавания.</string>
     <string name="music_services_links_order">Кнопки на экране трека отображаются в этом порядке.</string>
+    <string name="pref_title_lyrics_sources">Источники текстов песен</string>
+    <string name="lyrics_sources_dialog_title">Источники текстов</string>
+    <string name="lyrics_sources_dialog_message">Включённые источники проверяются по очереди, пока не будет найден текст песни</string>
+    <string name="pref_subtitle_no_lyrics_sources">Не искать текст</string>
     <string name="pref_group_misc">Разное</string>
     <string name="pref_title_vibration_feedback">Вибрация</string>
     <string name="vibration_feedback_dialog_title">Вибрация</string>

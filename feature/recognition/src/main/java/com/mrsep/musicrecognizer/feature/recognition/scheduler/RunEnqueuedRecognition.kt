@@ -65,7 +65,9 @@ internal class RunEnqueuedRecognition @Inject constructor(
                 if (shouldSearchForLinks) {
                     trackMetadataFetchManager.enqueueTrackLinksFetcher(updatedTrack.id)
                 }
-                if (updatedTrack.lyrics == null) {
+                val shouldSearchForLyrics = updatedTrack.lyrics == null &&
+                    latestPreferences.lyricsSources.any { it.enabled }
+                if (shouldSearchForLyrics) {
                     trackMetadataFetchManager.enqueueLyricsFetcher(updatedTrack.id)
                 }
                 prepareTrackImages(updatedTrack)

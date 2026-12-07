@@ -4,6 +4,7 @@ import com.mrsep.musicrecognizer.core.common.di.IoDispatcher
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkError
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkResult
 import com.mrsep.musicrecognizer.core.domain.track.model.Lyrics
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.domain.track.model.MusicService
 import com.mrsep.musicrecognizer.core.domain.track.model.PlainLyrics
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
@@ -12,7 +13,6 @@ import com.mrsep.musicrecognizer.core.metadata.MusicServiceUtils
 import com.mrsep.musicrecognizer.core.metadata.getJson
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsConverter
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsSource
 import com.mrsep.musicrecognizer.core.metadata.map
 import com.mrsep.musicrecognizer.core.metadata.tracklink.TrackCandidate
 import com.mrsep.musicrecognizer.core.metadata.tracklink.TrackMatcher

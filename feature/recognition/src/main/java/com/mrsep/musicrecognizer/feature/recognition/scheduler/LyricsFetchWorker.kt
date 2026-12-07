@@ -13,11 +13,12 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkError
 import com.mrsep.musicrecognizer.core.domain.recognition.model.NetworkResult
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
+import com.mrsep.musicrecognizer.core.domain.track.model.LyricsSource
 import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsFetcher
-import com.mrsep.musicrecognizer.core.metadata.lyrics.LyricsSource
 import com.mrsep.musicrecognizer.core.metadata.lyrics.kugou.KuGouLyricsFetcher
 import com.mrsep.musicrecognizer.core.metadata.lyrics.lrclib.LrcLibLyricsFetcher
 import com.mrsep.musicrecognizer.core.metadata.lyrics.paxsenix.PaxsenixLyricsFetcher
@@ -33,6 +34,7 @@ internal class LyricsFetchWorker @AssistedInject constructor(
     @Assisted private val appContext: Context,
     @Assisted workerParams: WorkerParameters,
     private val trackRepository: TrackRepository,
+    private val preferencesRepository: PreferencesRepository,
     private val lrcLibLyricsFetcher: LrcLibLyricsFetcher,
     private val paxsenixLyricsFetcher: PaxsenixLyricsFetcher,
     private val kuGouLyricsFetcher: KuGouLyricsFetcher,
@@ -74,11 +76,10 @@ internal class LyricsFetchWorker @AssistedInject constructor(
     ): Set<LyricsSource> {
         if (allowedSources.isEmpty()) return emptySet()
         val sourcesToRetry = mutableSetOf<LyricsSource>()
-        val enabledSources = listOf(
-            LyricsSource.LrcLib,
-            LyricsSource.Paxsenix,
-            LyricsSource.KuGou,
-        )
+        val enabledSources = preferencesRepository.userPreferencesFlow.first()
+            .lyricsSources
+            .filter { it.enabled }
+            .map { it.source }
         for (source in enabledSources) {
             if (source !in allowedSources) continue
 

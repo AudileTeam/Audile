@@ -123,7 +123,7 @@ internal fun RequiredServicesDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(16.dp))
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()

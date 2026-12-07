@@ -146,12 +146,15 @@ internal class RecognitionInteractorImpl @Inject constructor(
                     is RemoteRecognitionResult.Success -> {
                         stopRecordingAndDeleteSessionFiles()
                         val updatedTrack = trackRepository.upsertFromRecognition(result.track)
-                        val shouldSearchForLinks = preferencesRepository.userPreferencesFlow.first()
+                        val preferences = preferencesRepository.userPreferencesFlow.first()
+                        val shouldSearchForLinks = preferences
                             .requiredMusicServices.any { it !in updatedTrack.trackLinks }
                         if (shouldSearchForLinks) {
                             trackMetadataFetchManager.enqueueTrackLinksFetcher(updatedTrack.id)
                         }
-                        if (updatedTrack.lyrics == null) {
+                        val shouldSearchForLyrics = updatedTrack.lyrics == null &&
+                            preferences.lyricsSources.any { it.enabled }
+                        if (shouldSearchForLyrics) {
                             trackMetadataFetchManager.enqueueLyricsFetcher(updatedTrack.id)
                         }
                         RecognitionStatus.Done(RecognitionResult.Success(updatedTrack))
