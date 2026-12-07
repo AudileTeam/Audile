@@ -1,0 +1,5 @@
+* Add Paxsenix and KuGou lyrics sources, and let the user enable and reorder sources
+* Add a scroll-to-top button on the library and queue screens
+* Add Romanian translation (Thanks @ygorigor!)
+* Add Swedish translation (Thanks @IsakTheHacker, @yeager!)
+* Slightly adjust pure black theme colors

@@ -131,7 +131,6 @@
     <string name="recognition_status_running">Körs</string>
     <string name="recognition_status_track_found">Låt hittades</string>
     <string name="recognition_action_enqueue">Lägg i kö</string>
-    <string name="recognition_action_force_launch">Starta direkt</string>
     <string name="recognition_action_show_track">Visa låt</string>
     <string name="recognition_action_rename">Byt namn</string>
     <string name="select_all">Markera alla</string>
