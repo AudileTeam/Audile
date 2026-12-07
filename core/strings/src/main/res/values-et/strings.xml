@@ -403,4 +403,5 @@
     <string name="music_services_links_order">Loo infovaates kuvatavad nupud kuvatakse selles järjekorras.</string>
     <string name="about_pref_title_translations">Tõlked</string>
     <string name="about_pref_subtitle_translations">Aita meil seda rakendust tõlkida oma keelde</string>
+    <string name="scroll_to_top">Keri üles äärde</string>
 </resources>

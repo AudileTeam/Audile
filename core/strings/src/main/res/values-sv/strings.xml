@@ -420,4 +420,8 @@
     <string name="about_pref_title_translations">Översättningar</string>
     <string name="about_pref_subtitle_translations">Hjälp till att översätta appen till ditt språk</string>
     <string name="scroll_to_top">Rulla längst upp</string>
+    <string name="pref_title_lyrics_sources">Sångtextkällor</string>
+    <string name="lyrics_sources_dialog_title">Sångtextkällor</string>
+    <string name="lyrics_sources_dialog_message">Aktiverade källor söks i denna ordning tills den första sångtexten hittas</string>
+    <string name="pref_subtitle_no_lyrics_sources">Inga</string>
 </resources>

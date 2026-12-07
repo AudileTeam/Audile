@@ -408,4 +408,8 @@
     <string name="crash_dialog_comment_prompt">Aici poți adăuga informații suplimentare:</string>
     <string name="crash_dialog_button_send">Trimite</string>
     <string name="crash_dialog_button_cancel">Renunță</string>
+    <string name="pref_title_lyrics_sources">Surse pentru versuri</string>
+    <string name="lyrics_sources_dialog_title">Surse pentru versuri</string>
+    <string name="lyrics_sources_dialog_message">Sursele activate sunt căutate în această ordine până când se găsesc primele versuri</string>
+    <string name="pref_subtitle_no_lyrics_sources">Nimic</string>
 </resources>
