@@ -416,4 +416,8 @@
     <string name="about_pref_title_translations">Traductions</string>
     <string name="about_pref_subtitle_translations">Aidez-nous à traduire l\'application dans votre langue</string>
     <string name="scroll_to_top">Remonter en haut de la page</string>
+    <string name="pref_title_lyrics_sources">Sources des paroles</string>
+    <string name="lyrics_sources_dialog_title">Sources des paroles</string>
+    <string name="lyrics_sources_dialog_message">Les sources activées sont parcourues dans cet ordre jusqu\'à ce que les premières paroles soient trouvées</string>
+    <string name="pref_subtitle_no_lyrics_sources">Aucun</string>
 </resources>
