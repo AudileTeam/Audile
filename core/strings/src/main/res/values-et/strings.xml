@@ -404,4 +404,8 @@
     <string name="about_pref_title_translations">Tõlked</string>
     <string name="about_pref_subtitle_translations">Aita meil seda rakendust tõlkida oma keelde</string>
     <string name="scroll_to_top">Keri üles äärde</string>
+    <string name="pref_title_lyrics_sources">Laulusõnade allikad</string>
+    <string name="lyrics_sources_dialog_title">Laulusõnade allikad</string>
+    <string name="lyrics_sources_dialog_message">Laulusõnu otsitakse kasutusel allikatest etteantud järjestuses seni, kuni nad leiduvad</string>
+    <string name="pref_subtitle_no_lyrics_sources">Määramata</string>
 </resources>
