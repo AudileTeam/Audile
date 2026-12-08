@@ -400,4 +400,8 @@
     <string name="about_pref_title_translations">翻译</string>
     <string name="about_pref_subtitle_translations">帮助将本应用翻译为你的语言</string>
     <string name="scroll_to_top">滚动到顶部</string>
+    <string name="pref_title_lyrics_sources">歌词源</string>
+    <string name="lyrics_sources_dialog_title">歌词源</string>
+    <string name="lyrics_sources_dialog_message">以该顺序搜索启用的源，直到找到第一篇歌词</string>
+    <string name="pref_subtitle_no_lyrics_sources">无</string>
 </resources>
