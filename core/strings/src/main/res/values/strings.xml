@@ -469,4 +469,15 @@
     <string name="audd_sign_up_url" translatable="false">https://dashboard.audd.io/</string>
     <string name="audd_terms_url" translatable="false">https://audd.io/terms/</string>
     <string name="acrcloud_project_guide_url" translatable="false">https://docs.acrcloud.com/tutorials/recognize-music/</string>
+    <!-- Android Auto -->
+    <string name="car_recognize_item_title">Recognize song</string>
+    <string name="car_recognize_item_subtitle">Listens through the phone microphone</string>
+    <string name="car_recent_tracks">Recently recognized</string>
+    <string name="car_idle_title">Press play to recognize</string>
+    <string name="car_idle_subtitle">The song playing in the car is identified via the microphone</string>
+    <string name="car_cancel">Cancel</string>
+    <string name="car_permission_title">Microphone access required</string>
+    <string name="car_permission_message">Open Audile on your phone once and allow microphone access</string>
+    <string name="car_start_failed_title">Recognition could not start</string>
+    <string name="car_start_failed_message">Android blocked the microphone in the background. Open Audile on your phone once, then try again</string>
 </resources>

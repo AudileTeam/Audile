@@ -111,6 +111,20 @@
             </intent-filter>
         </service>
 
+        <!-- Android Auto: shows Audile as a media app that recognizes the song playing in the car -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+
+        <service
+            android:name=".feature.recognition.car.CarMediaBrowserService"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".feature.recognition.service.DisableRecognitionControlServiceReceiver"
             android:exported="false" />
