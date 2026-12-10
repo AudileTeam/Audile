@@ -257,7 +257,10 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                         getString(StringsR.string.car_cancel),
                         UiR.drawable.rounded_close_24
                     )
-                    .setState(PlaybackStateCompat.STATE_BUFFERING, UNKNOWN_POSITION, 0f)
+                    // Android Auto only makes a session its current media source (the card on
+                    // the overview) once it reports PLAYING. No audio focus is requested, so the
+                    // car radio keeps playing while we listen.
+                    .setState(PlaybackStateCompat.STATE_PLAYING, UNKNOWN_POSITION, 1f)
                 session.setMetadata(metadata.build())
                 session.setPlaybackState(playback.build())
                 // Runs until the state changes (collectLatest cancels this render)

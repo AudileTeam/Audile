@@ -125,11 +125,11 @@ class CarMediaBrowserServiceTest {
     fun playListensAndFinishesWithResult() {
         waitFor("idle state") { controller.playbackState?.state == PlaybackStateCompat.STATE_PAUSED }
         controller.transportControls.playFromMediaId("recognize", null)
-        waitFor("listening", 10) { controller.playbackState?.state == PlaybackStateCompat.STATE_BUFFERING }
+        waitFor("listening", 10) { controller.playbackState?.state == PlaybackStateCompat.STATE_PLAYING }
         assertEquals(context.getString(StringsR.string.main_screen_listening), title())
 
         // The emulator microphone records silence, so any finished result (match or failure) is fine
-        waitFor("result", 90) { controller.playbackState?.state != PlaybackStateCompat.STATE_BUFFERING }
+        waitFor("result", 90) { controller.playbackState?.state != PlaybackStateCompat.STATE_PLAYING }
         assertEquals(PlaybackStateCompat.STATE_PAUSED, controller.playbackState.state)
         assertNotEquals(context.getString(StringsR.string.main_screen_listening), title())
     }
@@ -138,7 +138,7 @@ class CarMediaBrowserServiceTest {
     fun pauseCancelsRecognition() {
         waitFor("idle state") { controller.playbackState?.state == PlaybackStateCompat.STATE_PAUSED }
         controller.transportControls.play()
-        waitFor("listening", 10) { controller.playbackState?.state == PlaybackStateCompat.STATE_BUFFERING }
+        waitFor("listening", 10) { controller.playbackState?.state == PlaybackStateCompat.STATE_PLAYING }
         controller.transportControls.pause()
         waitFor("cancelled", 10) { title() == context.getString(StringsR.string.car_idle_title) }
         assertEquals(PlaybackStateCompat.STATE_PAUSED, controller.playbackState.state)
