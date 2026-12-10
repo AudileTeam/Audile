@@ -33,6 +33,14 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import android.content.ComponentName
+import android.content.ServiceConnection
+import android.os.IBinder
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.channels.awaitClose
 import javax.inject.Inject
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 import com.mrsep.musicrecognizer.core.ui.R as UiR
@@ -235,16 +243,14 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
 
             is CarScreenState.Listening -> {
                 metadata.putText(MediaMetadataCompat.METADATA_KEY_TITLE, getString(StringsR.string.main_screen_listening))
-                metadata.putText(
-                    MediaMetadataCompat.METADATA_KEY_ARTIST,
-                    getString(
-                        if (state.extraTime) {
-                            StringsR.string.notification_listening_subtitle_extra_time
-                        } else {
-                            StringsR.string.notification_listening_subtitle
-                        }
-                    )
+                val subtitle = getString(
+                    if (state.extraTime) {
+                        StringsR.string.notification_listening_subtitle_extra_time
+                    } else {
+                        StringsR.string.notification_listening_subtitle
+                    }
                 )
+                metadata.putText(MediaMetadataCompat.METADATA_KEY_ARTIST, subtitle)
                 playback.setActions(LISTENING_ACTIONS)
                     .addCustomAction(
                         CUSTOM_ACTION_CANCEL,
@@ -252,6 +258,11 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                         UiR.drawable.rounded_close_24
                     )
                     .setState(PlaybackStateCompat.STATE_BUFFERING, UNKNOWN_POSITION, 0f)
+                session.setMetadata(metadata.build())
+                session.setPlaybackState(playback.build())
+                // Runs until the state changes (collectLatest cancels this render)
+                showSoundLevel(metadata, subtitle)
+                return
             }
 
             is CarScreenState.Match -> {
@@ -289,6 +300,48 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         session.setPlaybackState(playback.build())
     }
 
+    /** Shows the live microphone level next to [subtitle], so the driver sees that Audile hears the music. */
+    private suspend fun showSoundLevel(metadata: MediaMetadataCompat.Builder, subtitle: String) = coroutineScope {
+        val latestLevel = MutableStateFlow(0f)
+        launch { soundLevelFlow().collect { latestLevel.value = it } }
+        val history = ArrayDeque<Float>(CarSoundMeter.HISTORY_SIZE)
+        while (isActive) {
+            history.addLast(latestLevel.value)
+            if (history.size > CarSoundMeter.HISTORY_SIZE) history.removeFirst()
+            metadata.putText(
+                MediaMetadataCompat.METADATA_KEY_ARTIST,
+                "$subtitle  ${CarSoundMeter.render(history)}"
+            )
+            session.setMetadata(metadata.build())
+            delay(SOUND_LEVEL_INTERVAL_MS)
+        }
+    }
+
+    /**
+     * Sound level of the running recognition. Binds without BIND_AUTO_CREATE,
+     * so it never starts the recognition service on its own.
+     */
+    private fun soundLevelFlow(): Flow<Float> = callbackFlow {
+        val connection = object : ServiceConnection {
+            private var job: Job? = null
+
+            override fun onServiceConnected(name: ComponentName, service: IBinder) {
+                val binder = service as? RecognitionControlService.MainScreenBinder ?: return
+                job = launch { binder.soundLevel.collect { send(it) } }
+            }
+
+            override fun onServiceDisconnected(name: ComponentName) {
+                job?.cancel()
+            }
+        }
+        val isBound = bindService(
+            RecognitionControlService.bindMainScreenIntent(this@CarMediaBrowserService),
+            connection,
+            0
+        )
+        awaitClose { if (isBound) unbindService(connection) }
+    }
+
     private inner class SessionCallback : MediaSessionCompat.Callback() {
         override fun onPlay() = startRecognition()
 
@@ -319,6 +372,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         private const val RECENT_TRACKS_LIMIT = 20
         private const val START_TIMEOUT_MS = 4_000L
         private const val ARTWORK_SIZE_PX = 512
+        private const val SOUND_LEVEL_INTERVAL_MS = 250L
         private const val UNKNOWN_POSITION = PlaybackStateCompat.PLAYBACK_POSITION_UNKNOWN
 
         private const val PLAY_ACTIONS = PlaybackStateCompat.ACTION_PLAY or
