@@ -102,6 +102,11 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
     }
 
     override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot {
+        // Android Auto and System UI ask for the "recently played" root to show a resumable media card.
+        // Offering the recognize item there keeps Audile on the overview with a working play button.
+        if (rootHints?.getBoolean(BrowserRoot.EXTRA_RECENT) == true) {
+            return BrowserRoot(MEDIA_ID_RECENT_ROOT, Bundle().apply { putBoolean(BrowserRoot.EXTRA_RECENT, true) })
+        }
         val extras = Bundle().apply {
             // Show the recent tracks as a list rather than a grid
             putInt(CONTENT_STYLE_BROWSABLE_HINT, CONTENT_STYLE_LIST_ITEM_HINT_VALUE)
@@ -113,6 +118,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
     override fun onLoadChildren(parentId: String, result: Result<MutableList<MediaItem>>) {
         when (parentId) {
             MEDIA_ID_ROOT -> result.sendResult(mutableListOf(recognizeItem(), recentTracksFolder()))
+            MEDIA_ID_RECENT_ROOT -> result.sendResult(mutableListOf(recognizeItem()))
             MEDIA_ID_RECENT -> {
                 result.detach()
                 serviceScope.launch {
@@ -306,6 +312,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         const val MEDIA_ID_ROOT = "root"
         const val MEDIA_ID_RECOGNIZE = "recognize"
         const val MEDIA_ID_RECENT = "recent"
+        const val MEDIA_ID_RECENT_ROOT = "recent_root"
         const val MEDIA_ID_TRACK_PREFIX = "track:"
         private const val CUSTOM_ACTION_CANCEL = "cancel"
 

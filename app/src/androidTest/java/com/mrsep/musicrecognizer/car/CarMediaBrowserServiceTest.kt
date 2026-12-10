@@ -80,6 +80,41 @@ class CarMediaBrowserServiceTest {
     }
 
     @Test
+    fun recentRootOffersRecognizeItemForMediaCard() {
+        val connected = CountDownLatch(1)
+        lateinit var recentBrowser: MediaBrowserCompat
+        onMain {
+            recentBrowser = MediaBrowserCompat(
+                context,
+                ComponentName(context, SERVICE_CLASS),
+                object : MediaBrowserCompat.ConnectionCallback() {
+                    override fun onConnected() = connected.countDown()
+                },
+                android.os.Bundle().apply {
+                    putBoolean(androidx.media.MediaBrowserServiceCompat.BrowserRoot.EXTRA_RECENT, true)
+                }
+            )
+            recentBrowser.connect()
+        }
+        assertTrue(connected.await(10, TimeUnit.SECONDS))
+        assertEquals("recent_root", recentBrowser.root)
+        val latch = CountDownLatch(1)
+        var items: List<MediaBrowserCompat.MediaItem> = emptyList()
+        onMain {
+            recentBrowser.subscribe(recentBrowser.root, object : MediaBrowserCompat.SubscriptionCallback() {
+                override fun onChildrenLoaded(parentId: String, children: MutableList<MediaBrowserCompat.MediaItem>) {
+                    items = children
+                    latch.countDown()
+                }
+            })
+        }
+        assertTrue(latch.await(10, TimeUnit.SECONDS))
+        onMain { recentBrowser.disconnect() }
+        assertEquals(listOf("recognize"), items.map { it.mediaId })
+        assertTrue(items.single().isPlayable)
+    }
+
+    @Test
     fun idleSessionInvitesToPressPlay() {
         waitFor("idle state") { controller.playbackState?.state == PlaybackStateCompat.STATE_PAUSED }
         assertEquals(context.getString(StringsR.string.car_idle_title), title())
