@@ -304,10 +304,10 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
     private suspend fun showSoundLevel(metadata: MediaMetadataCompat.Builder, subtitle: String) = coroutineScope {
         val latestLevel = MutableStateFlow(0f)
         launch { soundLevelFlow().collect { latestLevel.value = it } }
-        val history = ArrayDeque<Float>(CarSoundMeter.HISTORY_SIZE)
+        val history = ArrayDeque<Float>(CarSoundMeter.PEAK_WINDOW)
         while (isActive) {
             history.addLast(latestLevel.value)
-            if (history.size > CarSoundMeter.HISTORY_SIZE) history.removeFirst()
+            if (history.size > CarSoundMeter.PEAK_WINDOW) history.removeFirst()
             metadata.putText(
                 MediaMetadataCompat.METADATA_KEY_ARTIST,
                 "$subtitle  ${CarSoundMeter.render(history)}"
