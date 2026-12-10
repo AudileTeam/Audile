@@ -3,6 +3,7 @@ package com.mrsep.musicrecognizer.feature.recognition.car
 import androidx.annotation.StringRes
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
+import com.mrsep.musicrecognizer.core.domain.recognition.model.RemoteRecognitionResult
 import com.mrsep.musicrecognizer.feature.recognition.service.notificationTitleToMessageRes
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 
@@ -51,7 +52,11 @@ internal fun RecognitionStatus.toCarScreenState(): CarScreenState = when (this) 
             CarScreenState.Failure(StringsR.string.result_title_no_sound_detected)
         is RecognitionResult.ScheduledOffline ->
             CarScreenState.Failure(StringsR.string.result_title_recognition_scheduled)
-        is RecognitionResult.Error ->
-            CarScreenState.Failure(result.remoteError.notificationTitleToMessageRes().first)
+        is RecognitionResult.Error -> when (val error = result.remoteError) {
+            // Shazam answers too many requests with 429, the generic network message is misleading
+            is RemoteRecognitionResult.Error.HttpError if error.code == 429 ->
+                CarScreenState.Failure(StringsR.string.result_title_service_usage_limited)
+            else -> CarScreenState.Failure(error.notificationTitleToMessageRes().first)
+        }
     }
 }

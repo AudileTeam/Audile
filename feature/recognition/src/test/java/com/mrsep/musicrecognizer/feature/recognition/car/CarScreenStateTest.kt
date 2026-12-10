@@ -65,6 +65,10 @@ class CarScreenStateTest {
                     StringsR.string.result_title_bad_connection,
             RecognitionResult.Error(RemoteRecognitionResult.Error.AuthError, task) to
                     StringsR.string.result_title_auth_error,
+            RecognitionResult.Error(RemoteRecognitionResult.Error.HttpError(429, ""), task) to
+                    StringsR.string.result_title_service_usage_limited,
+            RecognitionResult.Error(RemoteRecognitionResult.Error.HttpError(500, ""), task) to
+                    StringsR.string.result_title_bad_network_response,
         )
         cases.forEach { (result, titleRes) ->
             assertEquals(

@@ -243,7 +243,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                     .addCustomAction(
                         CUSTOM_ACTION_CANCEL,
                         getString(StringsR.string.car_cancel),
-                        UiR.drawable.ic_notification_ready
+                        UiR.drawable.rounded_close_24
                     )
                     .setState(PlaybackStateCompat.STATE_BUFFERING, UNKNOWN_POSITION, 0f)
             }
