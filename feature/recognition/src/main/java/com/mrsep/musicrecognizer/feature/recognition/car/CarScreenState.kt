@@ -5,6 +5,7 @@ import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RemoteRecognitionResult
 import com.mrsep.musicrecognizer.feature.recognition.service.notificationTitleToMessageRes
+import java.time.Instant
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 
 /**
@@ -24,6 +25,7 @@ internal sealed interface CarScreenState {
         val artist: String,
         val album: String?,
         val artworkUrl: String?,
+        val recognitionDate: Instant,
     ) : CarScreenState
 
     /** Recognition finished without a track; [titleRes] explains why. */
@@ -44,6 +46,7 @@ internal fun RecognitionStatus.toCarScreenState(): CarScreenState = when (this) 
                 artist = artist,
                 album = album,
                 artworkUrl = artworkUrl ?: artworkThumbUrl,
+                recognitionDate = recognitionDate,
             )
         }
         is RecognitionResult.NoMatches ->

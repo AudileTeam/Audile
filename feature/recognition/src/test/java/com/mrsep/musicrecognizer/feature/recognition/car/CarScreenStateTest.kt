@@ -50,7 +50,7 @@ class CarScreenStateTest {
     fun `success maps to match and falls back to thumbnail artwork`() {
         val state = RecognitionStatus.Done(RecognitionResult.Success(track)).toCarScreenState()
         assertEquals(
-            CarScreenState.Match("id-1", "Song", "Artist", "Album", "https://thumb"),
+            CarScreenState.Match("id-1", "Song", "Artist", "Album", "https://thumb", Instant.EPOCH),
             state
         )
     }

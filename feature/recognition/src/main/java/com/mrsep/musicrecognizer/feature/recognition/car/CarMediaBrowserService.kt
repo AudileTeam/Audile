@@ -1,5 +1,11 @@
 package com.mrsep.musicrecognizer.feature.recognition.car
 
+import android.text.format.DateFormat
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import android.Manifest
 import android.app.PendingIntent
 import android.content.pm.PackageManager
@@ -140,7 +146,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                                 MediaDescriptionCompat.Builder()
                                     .setMediaId(MEDIA_ID_TRACK_PREFIX + preview.id)
                                     .setTitle(preview.title)
-                                    .setSubtitle(preview.artist)
+                                    .setSubtitle(withTimestamp(preview.artist, preview.recognitionDate))
                                     .build(),
                                 // Not playable: Audile has nothing to play, the list is for reference
                                 0
@@ -170,6 +176,22 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
             .build(),
         MediaItem.FLAG_BROWSABLE
     )
+
+    /** Appends the recognition time in the user's locale and 12/24-hour setting. */
+    private fun withTimestamp(artist: String, recognitionDate: Instant): String {
+        val zone = ZoneId.systemDefault()
+        val locale = Locale.getDefault()
+        val skeleton = CarTimestamp.skeleton(
+            instant = recognitionDate,
+            today = LocalDate.now(zone),
+            zone = zone,
+            is24Hour = DateFormat.is24HourFormat(this),
+        )
+        val formatter = DateTimeFormatter
+            .ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+            .withZone(zone)
+        return CarTimestamp.withArtist(artist, formatter.format(recognitionDate))
+    }
 
     private fun resourceUri(resId: Int): Uri = Uri.Builder()
         .scheme("android.resource")
@@ -271,7 +293,10 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
             is CarScreenState.Match -> {
                 metadata.putString(MediaMetadataCompat.METADATA_KEY_MEDIA_ID, MEDIA_ID_TRACK_PREFIX + state.trackId)
                 metadata.putText(MediaMetadataCompat.METADATA_KEY_TITLE, state.title)
-                metadata.putText(MediaMetadataCompat.METADATA_KEY_ARTIST, state.artist)
+                metadata.putText(
+                    MediaMetadataCompat.METADATA_KEY_ARTIST,
+                    withTimestamp(state.artist, state.recognitionDate)
+                )
                 state.album?.let { metadata.putText(MediaMetadataCompat.METADATA_KEY_ALBUM, it) }
                 playback.setState(PlaybackStateCompat.STATE_PAUSED, UNKNOWN_POSITION, 0f)
                 // Publish the text right away, the artwork follows once it's decoded
