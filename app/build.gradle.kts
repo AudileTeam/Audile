@@ -84,6 +84,7 @@ hilt {
 }
 
 dependencies {
+    implementation(libs.androidx.media)
     implementation(projects.core.domain)
     implementation(projects.core.recognition)
     implementation(projects.core.metadata)
@@ -135,5 +136,4 @@ dependencies {
     testImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation(libs.androidx.media)
 }
