@@ -1,5 +1,8 @@
 package com.mrsep.musicrecognizer.feature.recognition.car
 
+import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import android.text.format.DateFormat
 import java.time.Instant
 import java.time.LocalDate
@@ -70,12 +73,18 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
     @Inject
     lateinit var trackRepository: TrackRepository
 
+    @Inject
+    lateinit var preferencesRepository: PreferencesRepository
+
     private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private lateinit var session: MediaSessionCompat
 
     /** Overrides the recognition status when a recognition could not be started. */
     private val blockedState = MutableStateFlow<CarScreenState.Blocked?>(null)
     private var startWatchdogJob: Job? = null
+
+    /** Follows the library's "Show recognition date" option. */
+    private val showRecognitionDate = MutableStateFlow(false)
 
     override fun onCreate() {
         super.onCreate() // Required by hilt injection
@@ -95,9 +104,18 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         }
         sessionToken = session.sessionToken
         serviceScope.launch {
-            combine(statusHolder.status, blockedState) { status, blocked ->
-                blocked ?: status.toCarScreenState()
-            }.collectLatest(::render)
+            preferencesRepository.userPreferencesFlow
+                .map { preferences -> preferences.showRecognitionDateInLibrary }
+                .distinctUntilChanged()
+                .collect { show ->
+                    showRecognitionDate.value = show
+                    notifyChildrenChanged(MEDIA_ID_RECENT)
+                }
+        }
+        serviceScope.launch {
+            combine(statusHolder.status, blockedState, showRecognitionDate) { status, blocked, showDate ->
+                (blocked ?: status.toCarScreenState()) to showDate
+            }.collectLatest { (state, showDate) -> render(state, showDate) }
         }
         serviceScope.launch {
             // A recognition started elsewhere (phone, widget) replaces a stale error
@@ -136,6 +154,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
             MEDIA_ID_RECENT -> {
                 result.detach()
                 serviceScope.launch {
+                    val showDate = preferencesRepository.userPreferencesFlow.first().showRecognitionDateInLibrary
                     val previews = trackRepository
                         .getPreviewsByFilterFlow(TrackFilter.getDefault())
                         .first()
@@ -146,7 +165,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                                 MediaDescriptionCompat.Builder()
                                     .setMediaId(MEDIA_ID_TRACK_PREFIX + preview.id)
                                     .setTitle(preview.title)
-                                    .setSubtitle(withTimestamp(preview.artist, preview.recognitionDate))
+                                    .setSubtitle(artistLine(preview.artist, preview.recognitionDate, showDate))
                                     .build(),
                                 // Not playable: Audile has nothing to play, the list is for reference
                                 0
@@ -177,8 +196,9 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         MediaItem.FLAG_BROWSABLE
     )
 
-    /** Appends the recognition time in the user's locale and 12/24-hour setting. */
-    private fun withTimestamp(artist: String, recognitionDate: Instant): String {
+    /** Appends the recognition time in the user's locale and 12/24-hour setting if [showDate] is set. */
+    private fun artistLine(artist: String, recognitionDate: Instant, showDate: Boolean): String {
+        if (!showDate) return artist
         val zone = ZoneId.systemDefault()
         val locale = Locale.getDefault()
         val skeleton = CarTimestamp.skeleton(
@@ -247,7 +267,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
         }
     }
 
-    private suspend fun render(state: CarScreenState) {
+    private suspend fun render(state: CarScreenState, showDate: Boolean) {
         when (state) {
             is CarScreenState.Listening, is CarScreenState.Match, is CarScreenState.Failure ->
                 startWatchdogJob?.cancel()
@@ -295,7 +315,7 @@ class CarMediaBrowserService : MediaBrowserServiceCompat() {
                 metadata.putText(MediaMetadataCompat.METADATA_KEY_TITLE, state.title)
                 metadata.putText(
                     MediaMetadataCompat.METADATA_KEY_ARTIST,
-                    withTimestamp(state.artist, state.recognitionDate)
+                    artistLine(state.artist, state.recognitionDate, showDate)
                 )
                 state.album?.let { metadata.putText(MediaMetadataCompat.METADATA_KEY_ALBUM, it) }
                 playback.setState(PlaybackStateCompat.STATE_PAUSED, UNKNOWN_POSITION, 0f)

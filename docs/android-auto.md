@@ -33,6 +33,8 @@ recognition.
 
 * **"Recognition could not start"**: Android blocked the microphone in the background. Open Audile on
   the phone once and try again. Turning off battery optimization for Audile may help.
+* **Recognition time missing**: the car shows the time next to the artist when **Show recognition date**
+  is enabled in the library menu on the phone.
 * **Another app on the overview's media card**: the card follows the last app that reported playback.
   Start a recognition in Audile once; afterwards the card shows the last result and its play button
   starts the next recognition. Audile never requests audio focus, so the car radio keeps playing.
