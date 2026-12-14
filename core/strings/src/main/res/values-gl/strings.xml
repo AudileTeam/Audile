@@ -403,4 +403,9 @@
     <string name="music_services_links_order">Orde na que se mostran os botóns na pantalla da canción.</string>
     <string name="about_pref_title_translations">Traducións</string>
     <string name="about_pref_subtitle_translations">Axuda a traducir a app ao teu idioma</string>
+    <string name="scroll_to_top">Desprazarse arriba</string>
+    <string name="pref_title_lyrics_sources">Orixe das letras</string>
+    <string name="lyrics_sources_dialog_title">Orixes das letras</string>
+    <string name="lyrics_sources_dialog_message">Búscase por orde nas orixes activadas, ata que se atopa a letra nunha delas</string>
+    <string name="pref_subtitle_no_lyrics_sources">Ningunha</string>
 </resources>
