@@ -281,7 +281,7 @@
     <string name="notification_channel_name_foreground_result">العثور على نتائج الأغاني في الواجهة</string>
     <string name="notification_channel_desc_foreground_result">يعرض نتائج الأغاني عندما تكون على شاشة التعرّف</string>
     <string name="notification_channel_name_background_result">العثور على نتائج الأغاني في الخلفية</string>
-    <string name="notification_channel_desc_background_result">يعرض نتائج الأغاني عندما يكون التطبيق مصغرًا أو عندما لا تكون على شاشة التعرف</string>
+    <string name="notification_channel_desc_background_result">يعرض نتائج الأغاني عندما يكون التطبيق مُصغَّرًا أو عندما لا تكون على شاشة التعرّف</string>
     <string name="notification_channel_name_scheduled_result">نتائج الأغاني لعمليات التعرف المجدولة</string>
     <string name="notification_channel_desc_scheduled_result">يعرض نتائج التعرف على الأغاني التي جُدوِلت دون اتصال بالإنترنت أو في حالات أخرى</string>
     <string name="crash_dialog_title">تعطل أوديل</string>
