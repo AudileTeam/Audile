@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="main_screen_tap_to_recognize">點擊以開始識別</string>
+    <string name="main_screen_tap_to_recognize">點擊以識別</string>
     <string name="main_screen_listening">聆聽中</string>
-    <string name="widget_tap_to_recognize">識別歌曲</string>
+    <string name="widget_tap_to_recognize">點擊以識別歌曲</string>
     <string name="widget_tap_to_try_again">點擊以再試一次</string>
     <string name="widget_listening">聆聽中</string>
     <string name="widget_listening_subtitle">請稍後</string>
@@ -69,4 +69,7 @@
     <string name="fallback_trigger_bad_connection">網路連線不佳</string>
     <string name="pref_title_recognition_provider">識別服務供應商</string>
     <string name="recognition_provider_dialog_title">供應商</string>
+    <string name="main_screen_listening_extra_time">多試幾次</string>
+    <string name="widget_listening_subtitle_extra_time">多試幾次</string>
+    <string name="notification_tap_to_recognize">點擊以辨識歌曲</string>
 </resources>
