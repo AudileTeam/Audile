@@ -400,4 +400,8 @@
     <string name="about_pref_title_translations">翻訳</string>
     <string name="about_pref_subtitle_translations">アプリを自分の言語に翻訳するのを手伝う</string>
     <string name="scroll_to_top">上部へスクロール</string>
+    <string name="pref_title_lyrics_sources">歌詞提供元</string>
+    <string name="lyrics_sources_dialog_title">歌詞提供元</string>
+    <string name="lyrics_sources_dialog_message">歌詞が見つかるまで、有効になった提供元が以下の順序で検索されます</string>
+    <string name="pref_subtitle_no_lyrics_sources">なし</string>
 </resources>
