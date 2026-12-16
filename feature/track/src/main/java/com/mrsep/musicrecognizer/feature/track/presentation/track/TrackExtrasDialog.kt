@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -71,6 +72,12 @@ internal fun TrackExtrasDialog(
                     title = stringResource(StringsR.string.track_info_title_recognized_by),
                     subtitle = track.recognizedBy.getTitle()
                 )
+                track.releaseDate?.let {
+                    InfoColumn(
+                        title = stringResource(StringsR.string.track_info_title_release_date),
+                        subtitle = track.releaseDate
+                    )
+                }
                 InfoColumn(
                     title = stringResource(StringsR.string.track_info_title_date_of_last_recognition),
                     subtitle = track.lastRecognitionDate
@@ -99,6 +106,7 @@ private fun InfoColumn(
             Spacer(Modifier.height(2.dp))
             Text(text = subtitle)
         }
+        Spacer(Modifier.width(4.dp))
         FilledTonalIconButton(onClick = { context.copyTextToClipboard(subtitle) }) {
             Icon(
                 painter = painterResource(UiR.drawable.outline_content_copy_24),

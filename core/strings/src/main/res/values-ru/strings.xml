@@ -163,6 +163,7 @@
     <string name="track_info_title_recognized_at">Момент распознавания:</string>
     <string name="track_info_title_recognized_by">Распознано с помощью:</string>
     <string name="track_info_title_date_of_last_recognition">Дата последнего распознавания:</string>
+    <string name="track_info_title_release_date">Дата релиза:</string>
     <string name="artwork_share_menu_link">Ссылка</string>
     <string name="artwork_share_menu_image">Изображение</string>
     <string name="track_metadata">Метаданные</string>

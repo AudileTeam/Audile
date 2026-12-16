@@ -140,7 +140,8 @@ private fun Preview() {
                 duration = "2:45",
                 recognizedAt = "2:22",
                 recognizedBy = RecognitionProvider.Audd,
-                lastRecognitionDate = "Now",
+                lastRecognitionDate = "{lastRecognitionDate}",
+                releaseDate = "{releaseDate}",
                 themeSeedColor = null,
                 lyrics = null,
                 isrc = "isrc-example"

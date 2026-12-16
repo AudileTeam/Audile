@@ -9,6 +9,7 @@ import com.mrsep.musicrecognizer.core.domain.track.model.Track
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -37,6 +38,7 @@ internal data class TrackUi(
     val trackLinks: ImmutableList<TrackLink>,
     val isFavorite: Boolean,
     val lastRecognitionDate: String,
+    val releaseDate: String?,
     val themeSeedColor: Int?,
 )
 
@@ -55,6 +57,7 @@ internal fun Track.toUi(requiredServices: List<MusicService>) = TrackUi(
     artworkThumbUrl = artworkThumbUrl,
     isFavorite = properties.isFavorite,
     lastRecognitionDate = recognitionDate.format(FormatStyle.MEDIUM),
+    releaseDate = releaseDate?.format(FormatStyle.MEDIUM),
     themeSeedColor = properties.themeSeedColor,
     trackLinks = requiredServices
         .mapNotNull { service -> trackLinks[service]?.let { url -> TrackLink(url, service) } }
@@ -63,6 +66,9 @@ internal fun Track.toUi(requiredServices: List<MusicService>) = TrackUi(
 
 private fun Instant.format(style: FormatStyle) = this.atZone(ZoneId.systemDefault())
     .format(DateTimeFormatter.ofLocalizedDateTime(style))
+
+private fun LocalDate.format(style: FormatStyle) =
+    this.format(DateTimeFormatter.ofLocalizedDate(style))
 
 @SuppressLint("DefaultLocale")
 private fun Duration.format() = toComponents { hours, minutes, seconds, _ ->

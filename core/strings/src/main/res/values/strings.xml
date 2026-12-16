@@ -175,6 +175,7 @@
     <string name="track_info_title_recognized_at">Recognized at:</string>
     <string name="track_info_title_recognized_by">Recognized by:</string>
     <string name="track_info_title_date_of_last_recognition">Date of last recognition:</string>
+    <string name="track_info_title_release_date">Release date:</string>
     <string name="artwork">Artwork</string>
     <string name="artwork_share_menu_link">Link</string>
     <string name="artwork_share_menu_image">Image</string>
