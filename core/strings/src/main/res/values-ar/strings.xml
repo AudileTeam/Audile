@@ -373,4 +373,10 @@
     <string name="music_services_links_extra_lookup">فعّل فقط تلك التي تستخدمها. بعضها يضيف عملية بحث إضافية بعد كل عملية تعرّف.</string>
     <string name="pref_title_backup_retention">النسخ الاحتياطية التي يجب الاحتفاظ بها</string>
     <string name="music_services_links_order">تظهر الأزرار على شاشة المقطوعة بهذا الترتيب.</string>
+    <string name="scroll_to_top">انتقل للأعلى</string>
+    <string name="pref_title_lyrics_sources">مصادر كلمات الأغنية</string>
+    <string name="lyrics_sources_dialog_title">مصادر كلمات الأغنية</string>
+    <string name="lyrics_sources_dialog_message">يتم البحث في المصادر المُفعَّلة بهذا الترتيب حتى يتم العثور على أول كلمات أغنية</string>
+    <string name="pref_subtitle_no_lyrics_sources">لا شيء</string>
+    <string name="backup_frequency_dialog_title">مُعدَّل النسخ الاحتياطي</string>
 </resources>
