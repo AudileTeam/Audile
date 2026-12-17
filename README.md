@@ -1,9 +1,11 @@
-> [!WARNING]
-> **Free and Open-Source Android is under threat.**
+> [!IMPORTANT]
+> **Active development has stopped.**
 >
-> Google will turn Android into a locked-down platform, restricting your essential freedom to install apps of your choice. Make your voice heard.
+> Serious bugs and security vulnerabilities may still get a corrective release.
 >
-> [**Keep Android Open**](https://keepandroidopen.org/).
+> If you'd like to take on a maintainer and developer role, [email me](https://github.com/aleksey-saenko).
+>
+> Also see [Forking](./FORKING.md).
 
 # Audile
 
@@ -59,7 +61,7 @@ Please pay attention to these steps:
 
 ## Contributing
 
-Contributions are welcome and encouraged. Please read [Contributing Guidelines](https://github.com/AudileTeam/Audile/blob/master/CONTRIBUTING.md) to get started.
+Please read [Contributing Guidelines](https://github.com/AudileTeam/Audile/blob/master/CONTRIBUTING.md) to get started.
 
 ## Translation
 
@@ -70,7 +72,7 @@ If you would like to help translate the app into your language, you can do so th
 Feel free to submit new translations, correct errors, or suggest better phrasing for existing strings.
 
 ## Donation
-This app is completely free. It comes without any ads or other forms of commercial monetization. To support ongoing development or simply say thanks, consider making a [donation](https://github.com/AudileTeam/Audile/blob/master/FUNDING.md).
+This app is completely free. It comes without any ads or other forms of commercial monetization. To support development or simply say thanks, consider making a [donation](https://github.com/AudileTeam/Audile/blob/master/FUNDING.md).
 
 ## Building from sources
 Please refer to the [detailed build instructions](https://github.com/AudileTeam/Audile/blob/master/BUILDING.md).

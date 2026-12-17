@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **Active development has stopped.**
+>
+> Serious bugs and security vulnerabilities may still get a corrective release.
+>
+> If you'd like to take on a maintainer and developer role, [email me](https://github.com/aleksey-saenko).
+>
+> Also see [Forking](./FORKING.md).
+
 # Contributing to Audile
 
 Thank you for your interest in improving Audile. As a free, open source, and noncommercial project, we rely on community contributions. Whether you are reporting a bug, proposing a feature, translating, or submitting code, your help is greatly appreciated.
