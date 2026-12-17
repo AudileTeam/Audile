@@ -24,6 +24,7 @@ The app runs on Android 8.0 or later.
 * **Recognition** - Audile allows you to recognize a track in one tap. The app can record from the microphone or from device audio, including music playing through headphones. If you are offline, the recording can be saved and recognition continues once you are back online.
 * **Auto recognition** - The app can run recognition in the background at intervals and notify you of each match as it is found. This feature uses only the microphone.
 * **Background usage** - Use the app seamlessly from the notification drawer, a home screen widget, a floating button, or a quick settings tile. Start recognition and get the result without launching the app.
+* **Android Auto** - Audile appears as a media app in Android Auto. Press play to recognize the song playing in the car, for example on the radio. See [docs/android-auto.md](docs/android-auto.md).
 * **Track information** - After a successful recognition, the app searches for lyrics and for links to the track on music services. Recognized tracks are kept in the library, where you can search them or mark them as favorites.
 * **Backup and preferences** - App data can be backed up and restored, and tracks can be exported to a CSV file. The app also offers various options to customize its behavior and appearance.
 

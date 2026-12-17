@@ -84,6 +84,7 @@ hilt {
 }
 
 dependencies {
+    implementation(libs.androidx.media)
     implementation(projects.core.domain)
     implementation(projects.core.recognition)
     implementation(projects.core.metadata)
