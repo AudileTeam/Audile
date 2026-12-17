@@ -339,7 +339,7 @@
     <string name="internal_audio_capture_may_be_blocked">Algunhas aplicacións limitan a captura do seu audio interno. Intenta reproducir a música con maior volume e cambia a orixe do son ao micrófono.</string>
     <plurals name="items_selected">
         <item quantity="one">%d seleccionado</item>
-        <item quantity="many">%d seleccionados</item>
+        <item quantity="other">%d seleccionados</item>
     </plurals>
     <string name="pref_title_auto_delete_sample_on_match">Auto-eliminar a gravación se identifica con éxito</string>
     <string name="backup_unencrypted_message">Os ficheiros de apoio non están cifrados. Gárdaos nun lugar privado.</string>
@@ -352,13 +352,13 @@
     <string name="pref_subtitle_backup_frequency_one">Todos os días</string>
     <plurals name="pref_subtitle_backup_frequency">
         <item quantity="one">Cada día</item>
-        <item quantity="many">Cada %d días</item>
+        <item quantity="other">Cada %d días</item>
     </plurals>
     <string name="backup_frequency_dialog_title">Frecuencia da copia</string>
     <string name="pref_title_backup_retention">Versións a manter</string>
     <plurals name="pref_subtitle_backup_retention">
         <item quantity="one">A última copia</item>
-        <item quantity="many">As últimas %d copias</item>
+        <item quantity="other">As últimas %d copias</item>
     </plurals>
     <string name="pref_subtitle_backup_retention_unlimited">Mantelas todas</string>
     <string name="backup_retention_dialog_title">Copias a manter</string>
@@ -394,7 +394,7 @@
     <string name="notification_auto_recognition_now_playing">Reproducindo %1$s de %2$s</string>
     <plurals name="notification_auto_recognition_songs_found">
         <item quantity="one">%d canción atopada</item>
-        <item quantity="many">%d cancións atopadas</item>
+        <item quantity="other">%d cancións atopadas</item>
     </plurals>
     <string name="notification_auto_recognition_action_turn_off">Desactivar</string>
     <string name="notification_auto_recognition_action_turn_on">Activar</string>
