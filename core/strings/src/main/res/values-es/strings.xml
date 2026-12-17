@@ -16,9 +16,9 @@
     <string name="notification_listening_subtitle">Espera por favor</string>
     <string name="notification_listening_subtitle_extra_time">Inténtalo una vez más</string>
     <string name="quick_tile_recognize">Identificar canción</string>
-    <string name="quick_tile_cancel_recognition">Cancelar la identificación</string>
+    <string name="quick_tile_cancel_recognition">Cancelar la reconocimiento</string>
     <string name="action_recognize">Identificar</string>
-    <string name="action_cancel_recognition">Cancelar la identificación</string>
+    <string name="action_cancel_recognition">Cancelar la reconocimiento</string>
     <string name="app_shortcut_recognize_short">Identificar</string>
     <string name="app_shortcut_recognize_long">Identificar en segundo plano</string>
     <string name="app_shortcut_open_and_recognize_short">Abrir e identificar</string>
@@ -220,7 +220,7 @@
     <string name="crash_dialog_button_cancel">Cancelar</string>
     <string name="acr_cloud_help_dialog_step3">Configura el motor de audio que prefieras. La opción \"Huella digital de audio\" es la más precisa para uso general</string>
     <string name="theme_use_pure_black">Negro</string>
-    <string name="music_services_links_dialog">Elija los servicios de música para los que desea ver enlaces web (si están disponibles):</string>
+    <string name="music_services_links_dialog">Elija los servicios para los que desee ver enlaces de seguimiento:</string>
     <string name="about_purpose_track_links_service">Proporciona enlaces adicionales específicos de la plataforma</string>
     <string name="about_purpose_recognition_service">Proporciona identificación de canciones y metadatos primarios</string>
     <string name="crash_dialog_button_send">Enviar</string>
@@ -403,4 +403,13 @@
     <string name="quick_tile_auto_recognition_now_playing">Reproduciendo ahora</string>
     <string name="app_shortcut_start_auto_recognition_short">Auto Reconocimiento</string>
     <string name="app_shortcut_start_auto_recognition_long">Auto Reconocimiento</string>
+    <string name="scroll_to_top">Desplazar hasta arriba</string>
+    <string name="music_services_links_extra_lookup">Habilite solo los que use. Algunos añaden otra búsqueda tras cada reconocimiento.</string>
+    <string name="music_services_links_order">Los botones en la pantalla de pistas se muestran en este orden.</string>
+    <string name="pref_title_lyrics_sources">Fuentes de letras</string>
+    <string name="lyrics_sources_dialog_title">Fuentes de letras</string>
+    <string name="lyrics_sources_dialog_message">Las fuentes habilitadas son analizadas en orden hasta el primero que contenga la letra</string>
+    <string name="pref_subtitle_no_lyrics_sources">Ninguno</string>
+    <string name="about_pref_title_translations">Traducciones</string>
+    <string name="about_pref_subtitle_translations">Ayude a traducir la app a tu idioma</string>
 </resources>

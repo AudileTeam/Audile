@@ -8,7 +8,7 @@
     <string name="widget_listening">يجري الاستماع</string>
     <string name="widget_listening_subtitle">يُرجى الانتظار</string>
     <string name="widget_listening_subtitle_extra_time">تجري المحاولة مرةً أخرى</string>
-    <string name="recognition_widget_description">تعرّف على الأغنية بنقرةٍ واحدة</string>
+    <string name="recognition_widget_description">تعرّف إلى الأغنية بنقرةٍ واحدة</string>
     <string name="notification_tap_to_recognize">انقر للتعرّف</string>
     <string name="notification_tap_to_recognize_subtitle">تعرَّف إلى الموسيقى في أثناء فتح أيّ تطبيق</string>
     <string name="notification_listening">يجري الاستماع</string>
@@ -48,8 +48,8 @@
     <string name="show_less">عرض أقل</string>
     <string name="permissions">الأذون</string>
     <string name="request_permission">طلب الإذن</string>
-    <string name="permission_rationale_record_audio">لكي يتعرف التطبيق على الموسيقى، فإنه يحتاج إلى الوصول إلى الميكروفون الخاص بك.</string>
-    <string name="permission_rationale_post_notifications">للتحكم في عملية التعرف والحصول على النتائج حتى عند تصغير التطبيق، فإنه يتطلب إذنًا لإرسال الإشعارات.</string>
+    <string name="permission_rationale_record_audio">لكي يتعرّف التطبيق إلى الموسيقى، فإنه يحتاج إلى الوصول إلى الميكروفون الخاص بك.</string>
+    <string name="permission_rationale_post_notifications">للتحكّم في عملية التعرّف والحصول على النتائج حتى عند تصغير التطبيق، فإنه يتطلب إذنًا لإرسال الإشعارات.</string>
     <string name="permissions_denied_message">تم رفض طلبات الأذون السابقة. يمكنك تغيير قرارك من خلال الإعدادات.</string>
     <string name="permissions_denied_open_settings">فتح الإعدادات</string>
     <string name="permission_granted">تم منح الإذن</string>
@@ -57,13 +57,13 @@
     <string name="popup_offline_mode">وضع عدم الاتصال بالإنترنت</string>
     <string name="button_retry_recognition">إعادة المحاولة</string>
     <string name="result_title_no_matches">لم يتم العثور على نتائج</string>
-    <string name="result_message_no_matches">عذرًا، لم يتمكن التطبيق من التعرف على هذه الأغنية</string>
+    <string name="result_message_no_matches">عذرًا، لم يتمكّن التطبيق من التعرّف إلى هذه الأغنية</string>
     <string name="result_title_bad_connection">اتصال إنترنت ضعيف</string>
     <string name="result_message_bad_connection">يرجى التحقق من حالة شبكتك</string>
     <string name="result_title_recognition_saved">تم حفظ عملية التعرف</string>
     <string name="result_message_recognition_saved">تم حفظ عينة الصوت، ويمكنك تشغيل خاصية التعرف عليها يدويًّا وقتما تشاء</string>
     <string name="result_title_recognition_scheduled">تم تحديد موعد للتعرف</string>
-    <string name="result_message_recognition_scheduled">تم حفظ عينة الصوت، وعندما يعود اتصالك بالإنترنت، سيحاول التطبيق التعرف على هذه الأغنية</string>
+    <string name="result_message_recognition_scheduled">حُفظت عينة الصوت، وعندما يعود اتصالك بالإنترنت، سيحاول التطبيق التعرّف إلى هذه الأغنية</string>
     <string name="result_title_recording_error">خطأ في التسجيل</string>
     <string name="result_message_recording_error">حدث خطأ أثناء تسجيل الصوت</string>
     <string name="result_title_bad_network_response">فشل طلب الشبكة</string>
@@ -279,9 +279,9 @@
     <string name="notification_channel_name_control">التحكم في الإشعارات</string>
     <string name="notification_channel_desc_control">يسمح بالتحكم في عملية التعرف</string>
     <string name="notification_channel_name_foreground_result">العثور على نتائج الأغاني في الواجهة</string>
-    <string name="notification_channel_desc_foreground_result">يعرض نتائج الأغاني عندما تكون على شاشة التعرف</string>
+    <string name="notification_channel_desc_foreground_result">يعرض نتائج الأغاني عندما تكون على شاشة التعرّف</string>
     <string name="notification_channel_name_background_result">العثور على نتائج الأغاني في الخلفية</string>
-    <string name="notification_channel_desc_background_result">يعرض نتائج الأغاني عندما يكون التطبيق مصغرًا أو عندما لا تكون على شاشة التعرف</string>
+    <string name="notification_channel_desc_background_result">يعرض نتائج الأغاني عندما يكون التطبيق مُصغَّرًا أو عندما لا تكون على شاشة التعرّف</string>
     <string name="notification_channel_name_scheduled_result">نتائج الأغاني لعمليات التعرف المجدولة</string>
     <string name="notification_channel_desc_scheduled_result">يعرض نتائج التعرف على الأغاني التي جُدوِلت دون اتصال بالإنترنت أو في حالات أخرى</string>
     <string name="crash_dialog_title">تعطل أوديل</string>
@@ -326,7 +326,7 @@
     <string name="app_shortcut_show_floating_button_short">الزر</string>
     <string name="app_shortcut_show_floating_button_long">الزر العائم</string>
     <string name="pref_title_floating_button">الزر العائم</string>
-    <string name="pref_subtitle_floating_button">عرض زر عائم أعلى التطبيقات الأخرى للوصول السريع إلى ميزة التعرف</string>
+    <string name="pref_subtitle_floating_button">يعرض زرًّا عائمًا أعلى التطبيقات الأخرى للوصول السريع إلى ميزة التعرّف</string>
     <string name="qr_code">رمز الاستجابة السريعة</string>
     <string name="file_manager_not_found_toast">لم يتم العثور على مدير الملفات</string>
     <string name="about_pref_title_donation">التبرع</string>
@@ -373,4 +373,10 @@
     <string name="music_services_links_extra_lookup">فعّل فقط تلك التي تستخدمها. بعضها يضيف عملية بحث إضافية بعد كل عملية تعرّف.</string>
     <string name="pref_title_backup_retention">النسخ الاحتياطية التي يجب الاحتفاظ بها</string>
     <string name="music_services_links_order">تظهر الأزرار على شاشة المقطوعة بهذا الترتيب.</string>
+    <string name="scroll_to_top">انتقل للأعلى</string>
+    <string name="pref_title_lyrics_sources">مصادر كلمات الأغنية</string>
+    <string name="lyrics_sources_dialog_title">مصادر كلمات الأغنية</string>
+    <string name="lyrics_sources_dialog_message">يتم البحث في المصادر المُفعَّلة بهذا الترتيب حتى يتم العثور على أول كلمات أغنية</string>
+    <string name="pref_subtitle_no_lyrics_sources">لا شيء</string>
+    <string name="backup_frequency_dialog_title">مُعدَّل النسخ الاحتياطي</string>
 </resources>

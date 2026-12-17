@@ -220,7 +220,7 @@
     <string name="pref_title_music_services_links">Посилання на музичні сервіси</string>
     <string name="pref_subtitle_format_more_services">%1$s та ще %2$d</string>
     <string name="pref_subtitle_no_selected_services">Жоден</string>
-    <string name="music_services_links_dialog">Виберіть музичні сервіси, для яких ви хочете побачити вебпосилання (якщо такі є):</string>
+    <string name="music_services_links_dialog">Виберіть сервіси, для яких ви хотіли б бачити посилання для відстеження:</string>
     <string name="pref_group_misc">Різне</string>
     <string name="pref_title_vibration_feedback">Вібраційний зворотний зв\'язок</string>
     <string name="vibration_feedback_dialog_title">Вібрація</string>
@@ -407,4 +407,13 @@
     <string name="notification_auto_recognition_action_turn_off">Вимкнути</string>
     <string name="notification_auto_recognition_action_turn_on">Увімкнути</string>
     <string name="auto_recognition_battery_unrestricted_required">Для роботи авторозпізнавання дозвольте цьому застосунку необмежено використовувати акумулятор</string>
+    <string name="scroll_to_top">Прогорнути вгору</string>
+    <string name="music_services_links_extra_lookup">Увімкніть лише ті, якими користуєтеся. Деякі з них виконують додатковий пошук після кожного розпізнавання.</string>
+    <string name="music_services_links_order">Кнопки на екрані доріжки показуються в такому порядку.</string>
+    <string name="pref_title_lyrics_sources">Джерела текстів пісень</string>
+    <string name="lyrics_sources_dialog_title">Джерела текстів пісень</string>
+    <string name="lyrics_sources_dialog_message">Увімкнені джерела перевіряються в цьому порядку, доки не буде знайдено перший текст пісні</string>
+    <string name="pref_subtitle_no_lyrics_sources">Немає</string>
+    <string name="about_pref_title_translations">Переклади</string>
+    <string name="about_pref_subtitle_translations">Допоможіть перекласти застосунок вашою мовою</string>
 </resources>
