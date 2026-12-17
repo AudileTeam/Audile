@@ -66,6 +66,7 @@ import com.materialkolor.ktx.toHct
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.theme.MusicRecognizerTheme
 import com.mrsep.musicrecognizer.core.ui.theme.SwitchingMusicRecognizerTheme
 import com.mrsep.musicrecognizer.core.ui.util.copyTextToClipboard
@@ -112,6 +113,7 @@ internal fun ExtraWindow(
     val orientation = LocalConfiguration.current.orientation
     val window = LocalFloatingWindow.current
     val uiState by sharedModel.uiState.collectAsStateWithLifecycle()
+    val preferences by sharedModel.preferences.collectAsStateWithLifecycle()
 
     val isTouchable = uiState.recognitionStatus is RecognitionStatus.Done
     LaunchedEffect(isTouchable) {
@@ -256,9 +258,10 @@ internal fun ExtraWindow(
                                                 },
                                                 onContentClickLabel = stringResource(StringsR.string.show),
                                                 onContentLongClick = {
-                                                    with(result.track) {
-                                                        context.copyTextToClipboard("$title - $artist")
-                                                    }
+                                                    val artistFirst = preferences?.artistFirstInTrackInfo ?: false
+                                                    context.copyTextToClipboard(
+                                                        result.track.formatTitleAndArtist(artistFirst)
+                                                    )
                                                 },
                                                 onContentLongClickLabel = stringResource(StringsR.string.copy)
                                             ) {

@@ -1,12 +1,15 @@
 package com.mrsep.musicrecognizer.feature.track.presentation.track
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,9 +45,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -59,14 +67,17 @@ import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Size
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.findActivity
 import com.mrsep.musicrecognizer.core.ui.util.shareImage
 import com.mrsep.musicrecognizer.core.ui.util.shareText
 import com.mrsep.musicrecognizer.feature.track.presentation.utils.ImageShareUtils.getImageFileForSharing
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import net.engawapg.lib.zoomable.ScrollGesturePropagation
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
+import kotlin.math.hypot
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 import com.mrsep.musicrecognizer.core.ui.R as UiR
 
@@ -75,6 +86,7 @@ internal fun AlbumArtworkShield(
     artworkUrl: String,
     title: String,
     artist: String,
+    artistFirst: Boolean,
     album: String?,
     year: String?,
     onBackPressed: () -> Unit,
@@ -106,6 +118,17 @@ internal fun AlbumArtworkShield(
         label = "controlsAlpha"
     )
 
+    // Swipe in any direction to dismiss the viewer while the image is not zoomed in
+    val dismissOffset = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
+    val density = LocalDensity.current
+    val dismissDistancePx = with(density) { 120.dp.toPx() }
+    val dismissVelocityPx = with(density) { 1000.dp.toPx() }
+    val dismissProgress = remember {
+        derivedStateOf {
+            (dismissOffset.value.getDistance() / (dismissDistancePx * 2)).coerceIn(0f, 1f)
+        }
+    }
+
     if (!showControlPanels.value) {
         HideSystemBars()
     }
@@ -127,7 +150,7 @@ internal fun AlbumArtworkShield(
     fun shareImage() {
         if (sharingJob?.isActive == true) return
         sharingJob = scope.launch {
-            val fileNameUnprocessed = album ?: "$title - $artist"
+            val fileNameUnprocessed = album ?: formatTitleAndArtist(title, artist, artistFirst)
             val imageUri = getImageFileForSharing(
                 imageUrl = artworkUrl,
                 fileName = fileNameUnprocessed,
@@ -165,8 +188,43 @@ internal fun AlbumArtworkShield(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxSize()
+                    .pointerInput(Unit) {
+                        val velocityTracker = VelocityTracker()
+                        detectDragGestures(
+                            onDragStart = { velocityTracker.resetTracking() },
+                            onDrag = { change, dragAmount ->
+                                if (imageZoomed.value) return@detectDragGestures
+                                change.consume()
+                                velocityTracker.addPointerInputChange(change)
+                                scope.launch {
+                                    dismissOffset.snapTo(dismissOffset.value + dragAmount)
+                                }
+                            },
+                            onDragEnd = {
+                                val velocity = velocityTracker.calculateVelocity()
+                                val speed = hypot(velocity.x, velocity.y)
+                                val distance = dismissOffset.value.getDistance()
+                                if (distance > dismissDistancePx || speed > dismissVelocityPx) {
+                                    onBackPressed()
+                                } else {
+                                    scope.launch { dismissOffset.animateTo(Offset.Zero) }
+                                }
+                            },
+                            onDragCancel = {
+                                scope.launch { dismissOffset.animateTo(Offset.Zero) }
+                            },
+                        )
+                    }
+                    .graphicsLayer {
+                        translationX = dismissOffset.value.x
+                        translationY = dismissOffset.value.y
+                        val scale = 1f - 0.15f * dismissProgress.value
+                        scaleX = scale
+                        scaleY = scale
+                    }
                     .zoomable(
                         zoomState = zoomState,
+                        scrollGesturePropagation = ScrollGesturePropagation.NotZoomed,
                         onTap = {
                             if (!imageZoomed.value) {
                                 forceHideControlPanels.value = !forceHideControlPanels.value
@@ -176,7 +234,7 @@ internal fun AlbumArtworkShield(
             )
 
             TopAppBar(
-                modifier = Modifier.graphicsLayer { alpha = controlsAlpha.value },
+                modifier = Modifier.graphicsLayer { alpha = controlsAlpha.value * (1f - dismissProgress.value) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = tintColor,
                     scrolledContainerColor = tintColor,
@@ -202,7 +260,7 @@ internal fun AlbumArtworkShield(
             )
             BottomAppBar(
                 modifier = Modifier
-                    .graphicsLayer { alpha = controlsAlpha.value }
+                    .graphicsLayer { alpha = controlsAlpha.value * (1f - dismissProgress.value) }
                     .align(Alignment.BottomStart),
                 containerColor = tintColor,
                 windowInsets = WindowInsets.systemBarsIgnoringVisibility

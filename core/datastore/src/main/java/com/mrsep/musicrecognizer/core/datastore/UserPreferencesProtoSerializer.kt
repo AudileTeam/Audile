@@ -76,6 +76,7 @@ internal object UserPreferencesProtoSerializer : Serializer<UserPreferencesProto
             useGridForRecognitionQueue = false
             showRecognitionDateInLibrary = false
             showCreationDateInQueue = false
+            artistFirstInTrackInfo = false
             lyricsStyle = lyricsStyleProto {
                 fontSize = UserPreferencesProto.FontSizeProto.LARGE
                 isBold = true

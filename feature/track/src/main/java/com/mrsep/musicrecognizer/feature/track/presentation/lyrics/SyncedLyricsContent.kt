@@ -76,6 +76,7 @@ import androidx.compose.ui.util.fastFirstOrNull
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.mrsep.musicrecognizer.core.domain.preferences.LyricsStyle
 import com.mrsep.musicrecognizer.core.domain.track.model.SyncedLyrics
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.components.LyricsPlayer
 import com.mrsep.musicrecognizer.core.ui.components.rememberMultiSelectionState
 import com.mrsep.musicrecognizer.core.ui.util.copyTextToClipboard
@@ -105,6 +106,7 @@ internal fun SyncedLyricsContent(
     lyrics: SyncedLyrics,
     title: String,
     artist: String,
+    artistFirst: Boolean,
     artworkThumbUrl: String?,
     artworkUrl: String?,
     trackDuration: Duration?,
@@ -243,7 +245,7 @@ internal fun SyncedLyricsContent(
                             body = lines.joinLines(multiSelectionState.getSelected())
                         )
                     } else {
-                        val trackInfo = "$title - $artist"
+                        val trackInfo = formatTitleAndArtist(title, artist, artistFirst)
                         context.shareText(
                             subject = trackInfo,
                             body = "$trackInfo\n\n${lyrics.plain}"

@@ -155,6 +155,7 @@ internal fun TrackScreen(
                                 var sharingJob by remember { mutableStateOf<Job?>(null) }
                                 TrackSection(
                                     track = uiState.track,
+                                    artistFirst = uiState.artistFirstInTrackInfo,
                                     isLoadingLinks = uiState.isTrackLinksFetcherRunning,
                                     isExpandedScreen = isExpandedScreen,
                                     onArtworkClick = {
@@ -216,6 +217,7 @@ internal fun TrackScreen(
                                         sheetState = shareSheetState,
                                         onDismissRequest = { showShareSheet = false },
                                         track = uiState.track,
+                                        artistFirst = uiState.artistFirstInTrackInfo,
                                         onCopyClick = { textToCopy ->
                                             hideShareSheet()
                                             context.copyTextToClipboard(textToCopy)
@@ -253,6 +255,7 @@ internal fun TrackScreen(
                                 artworkUrl = shieldUrl,
                                 title = uiState.track.title,
                                 artist = uiState.track.artist,
+                                artistFirst = uiState.artistFirstInTrackInfo,
                                 album = uiState.track.album,
                                 year = uiState.track.year,
                                 onBackPressed = { artworkShieldUrl = null },

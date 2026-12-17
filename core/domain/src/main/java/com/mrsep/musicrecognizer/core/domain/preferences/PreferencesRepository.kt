@@ -33,6 +33,7 @@ interface PreferencesRepository {
     suspend fun setUseGridForLibrary(value: Boolean)
     suspend fun setUseGridForRecognitionQueue(value: Boolean)
     suspend fun setShowRecognitionDateInLibrary(value: Boolean)
+    suspend fun setArtistFirstInTrackInfo(value: Boolean)
     suspend fun setShowCreationDateInQueue(value: Boolean)
     suspend fun setThemeMode(value: ThemeMode)
     suspend fun setUsePureBlackForDarkTheme(value: Boolean)
