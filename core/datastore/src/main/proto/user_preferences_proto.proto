@@ -147,7 +147,9 @@ message UserPreferencesProto {
 
   repeated LyricsSourcePreferenceProto lyrics_sources = 57;
 
-  // NEXT AVAILABLE ID: 58
+  bool artist_first_in_track_info = 58;
+
+  // NEXT AVAILABLE ID: 59
 
 }
 

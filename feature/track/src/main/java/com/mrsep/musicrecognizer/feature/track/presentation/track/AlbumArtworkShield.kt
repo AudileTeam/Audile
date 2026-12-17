@@ -59,6 +59,7 @@ import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Size
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.findActivity
 import com.mrsep.musicrecognizer.core.ui.util.shareImage
 import com.mrsep.musicrecognizer.core.ui.util.shareText
@@ -75,6 +76,7 @@ internal fun AlbumArtworkShield(
     artworkUrl: String,
     title: String,
     artist: String,
+    artistFirst: Boolean,
     album: String?,
     year: String?,
     onBackPressed: () -> Unit,
@@ -127,7 +129,7 @@ internal fun AlbumArtworkShield(
     fun shareImage() {
         if (sharingJob?.isActive == true) return
         sharingJob = scope.launch {
-            val fileNameUnprocessed = album ?: "$title - $artist"
+            val fileNameUnprocessed = album ?: formatTitleAndArtist(title, artist, artistFirst)
             val imageUri = getImageFileForSharing(
                 imageUrl = artworkUrl,
                 fileName = fileNameUnprocessed,

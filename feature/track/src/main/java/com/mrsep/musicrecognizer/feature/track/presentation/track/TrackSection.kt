@@ -27,6 +27,7 @@ import kotlinx.collections.immutable.toImmutableList
 internal fun TrackSection(
     modifier: Modifier = Modifier,
     track: TrackUi,
+    artistFirst: Boolean,
     isLoadingLinks: Boolean,
     isExpandedScreen: Boolean,
     onArtworkClick: (() -> Unit)? = null,
@@ -59,6 +60,7 @@ internal fun TrackSection(
                 TrackInfoColumn(
                     title = track.title,
                     artist = track.artist,
+                    artistFirst = artistFirst,
                     album = track.album,
                     year = track.year,
                     modifier = Modifier
@@ -101,6 +103,7 @@ internal fun TrackSection(
             TrackInfoColumn(
                 title = track.title,
                 artist = track.artist,
+                artistFirst = artistFirst,
                 album = track.album,
                 year = track.year,
                 modifier = Modifier
@@ -146,6 +149,7 @@ private fun Preview() {
                 lyrics = null,
                 isrc = "isrc-example"
             ),
+            artistFirst = false,
             isLoadingLinks = false,
             isExpandedScreen = true,
             onArtworkClick = {},

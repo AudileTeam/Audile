@@ -106,6 +106,7 @@ internal sealed class TrackUiState {
         val artworkBasedThemeEnabled: Boolean,
         val themeMode: ThemeMode,
         val usePureBlackForDarkTheme: Boolean,
+        val artistFirstInTrackInfo: Boolean,
     ) : TrackUiState()
 }
 
@@ -125,5 +126,6 @@ private fun Track.toUiState(
         artworkBasedThemeEnabled = preferences.artworkBasedThemeEnabled,
         themeMode = preferences.themeMode,
         usePureBlackForDarkTheme = preferences.usePureBlackForDarkTheme,
+        artistFirstInTrackInfo = preferences.artistFirstInTrackInfo,
     )
 }
