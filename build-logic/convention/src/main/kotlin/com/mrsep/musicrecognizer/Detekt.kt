@@ -3,7 +3,6 @@ package com.mrsep.musicrecognizer
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.DetektExtension
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 
 internal fun Project.configureDetekt(extension: DetektExtension) = extension.apply {
@@ -16,6 +15,6 @@ internal fun Project.configureDetekt(extension: DetektExtension) = extension.app
         }
     }
     dependencies {
-        "detektPlugins"(libs.findLibrary("detekt-compose").get())
+        plugin.add(libs.findLibrary("detekt-compose").get())
     }
 }
