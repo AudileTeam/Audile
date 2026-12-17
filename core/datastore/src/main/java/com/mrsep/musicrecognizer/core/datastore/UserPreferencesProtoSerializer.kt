@@ -44,7 +44,7 @@ internal object UserPreferencesProtoSerializer : Serializer<UserPreferencesProto
                 // Ordered by popularity
                 // Disable services that cannot be resolved using only the Odesli API and require additional calls
                 listOf(
-                    MusicServiceProto.Spotify,
+//                    MusicServiceProto.Spotify,
                     MusicServiceProto.AppleMusic,
                     MusicServiceProto.Youtube,
                     MusicServiceProto.YoutubeMusic,
