@@ -420,4 +420,5 @@
     <string name="lyrics_sources_dialog_title">Sources des paroles</string>
     <string name="lyrics_sources_dialog_message">Les sources activées sont parcourues dans cet ordre jusqu\'à ce que les premières paroles soient trouvées</string>
     <string name="pref_subtitle_no_lyrics_sources">Aucun</string>
+    <string name="track_info_title_release_date">Date de sortie :</string>
 </resources>
