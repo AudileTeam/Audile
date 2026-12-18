@@ -423,4 +423,5 @@
     <string name="lyrics_sources_dialog_title">Sångtextkällor</string>
     <string name="lyrics_sources_dialog_message">Aktiverade källor söks i denna ordning tills den första sångtexten hittas</string>
     <string name="pref_subtitle_no_lyrics_sources">Inga</string>
+    <string name="track_info_title_release_date">Utgivningsdatum:</string>
 </resources>
