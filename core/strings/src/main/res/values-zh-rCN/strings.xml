@@ -404,4 +404,5 @@
     <string name="lyrics_sources_dialog_title">歌词源</string>
     <string name="lyrics_sources_dialog_message">以该顺序搜索启用的源，直到找到第一篇歌词</string>
     <string name="pref_subtitle_no_lyrics_sources">无</string>
+    <string name="track_info_title_release_date">发布日期：</string>
 </resources>
