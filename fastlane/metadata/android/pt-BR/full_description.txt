@@ -1,10 +1,10 @@
-<b>Audile</b> é um aplicativo de código aberto de reconhecimento de música que pode te ajudar a rapidamente e precisamente identificar uma faixa de música tocando ao redor de você.
+<b>Audile</b> é um aplicativo de código aberto de reconhecimento de música que pode te ajudar a identificar uma faixa de música tocando ao redor de você rapidamente e precisamente.
 Este app integra com AudD, ACRCloud, e Shazam para o reconhecimento de música, e usa o Odesli para obter links adicionais para faixas em plataformas específicas.
 
 <b>Recursos:</b>
 
-<b>Reconhecimento</b> - O Audile permite que você inicie o reconhecimento em um clique. O app salvará a gravação se não tiver internet, e o processo de reconhecimento será executado quando você ter acesso à internet novamente. Você pode customizar o comportamento padrão para reconhecimentos mal sucedidos (sem internet, nenhuma correspondência, outra falha) pelas preferências.
-<b>Uso em Segundo Plano</b> - Use o aplicativo pelas notificações, por um widget na tela inicial, ou um botão nas configurações rápidas. Gerencie o processo de reconhecimento e obtenha informações da faixa sem abrir o app.
-<b>Sobre a faixa</b> - No caso de um reconhecimento sucedido, informação sobre a faixa é fornecida, como o nome, artista, álbum e ano, arte, links para serviços de música populares, e letras.
-<b>Biblioteca</b> - Todas as faixas identificadas são armazenadas na biblioteca do aplicativo. Você pode filtrar a lista de faixas, criar uma coleção de favoritos, pesquisar por faixas, ou apagar faixas.
-<b>Preferências</b> - O app tem um número de opções para customizar seu funcionamento e aparência, que podem ser encontradas na tela de configurações.
+<b>Reconhecimento</b> - O Audile permite que você inicie o reconhecimento em um clique. O app consegue gravar do microfone ou do áudio do dispositivo, incluindo músicas tocando nos fones de ouvido. O app salvará a gravação se não tiver internet, e o processo de reconhecimento será executado quando você ter acesso à internet novamente.
+<b>Reconhecimento automático</b> - O app pode ativar o reconhecimento em segundo plano em intervalos e notificá-lo a cada reconhecimento bem sucedido. Este recurso usa apenas o microfone.
+<b>Uso em Segundo Plano</b> - Use o aplicativo pelas notificações, por um widget na tela inicial, um botão flutuante, ou um botão nas configurações rápidas. Inicie o reconhecimento e veja o resultado sem abrir o app.
+<b>Informações da faixa</b> - Após um reconhecimento bem-sucedido, o aplicativo procura por letras e por links para a faixa em serviços de música. Faixas reconhecidas são mantidas na biblioteca, onde você pode pesquisá-las ou marcá-las como favoritas.
+<b>Backup e preferências</b> - Os dados do app podem ser exportados e importados, e as músicas pode ser exportadas para um arquivo CSV. O app também oferece várias opções de customização de sua aparência comportamento.

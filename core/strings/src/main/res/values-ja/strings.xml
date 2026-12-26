@@ -404,4 +404,5 @@
     <string name="lyrics_sources_dialog_title">歌詞提供元</string>
     <string name="lyrics_sources_dialog_message">歌詞が見つかるまで、有効になった提供元が以下の順序で検索されます</string>
     <string name="pref_subtitle_no_lyrics_sources">なし</string>
+    <string name="track_info_title_release_date">リリース日：</string>
 </resources>
