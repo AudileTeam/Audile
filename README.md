@@ -1,12 +1,3 @@
-> [!IMPORTANT]
-> **Active development has stopped.**
->
-> Serious bugs and security vulnerabilities may still get a corrective release.
->
-> If you'd like to take on a maintainer and developer role, [email me](https://github.com/aleksey-saenko).
->
-> Also see [Forking](./FORKING.md).
-
 # Audile
 
 Audile is an open-source music recognition app that can help you quickly and accurately identify a music track playing near you.
@@ -61,7 +52,7 @@ Please pay attention to these steps:
 
 ## Contributing
 
-Please read [Contributing Guidelines](https://github.com/AudileTeam/Audile/blob/master/CONTRIBUTING.md) to get started.
+Contributions are welcome and encouraged. Please read [Contributing Guidelines](https://github.com/AudileTeam/Audile/blob/master/CONTRIBUTING.md) to get started.
 
 ## Translation
 
