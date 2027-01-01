@@ -24,6 +24,7 @@ dependencies {
 
     implementation(libs.accompanist.permissions)
     implementation(libs.coil.compose)
+    implementation(libs.androidx.media)
 
     implementation(libs.kotlinx.coroutinesGuava)
     implementation(libs.androidx.workKtx)

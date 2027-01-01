@@ -56,6 +56,7 @@ import androidx.work.WorkManager
 import com.mrsep.musicrecognizer.core.common.util.checkPermissionsGranted
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
 import com.mrsep.musicrecognizer.feature.recognition.di.FloatingButtonStatusHolder
+import com.mrsep.musicrecognizer.feature.recognition.di.CarStatusHolder
 import com.mrsep.musicrecognizer.feature.recognition.scheduler.TrackArtworkPrefetchWorker
 import com.mrsep.musicrecognizer.feature.recognition.service.RecognitionControlActivity.Companion.getRequiredPermissionsForRecognition
 import com.mrsep.musicrecognizer.feature.recognition.service.ext.prefetchArtworkAndGenerateSeedColor
@@ -91,6 +92,10 @@ class RecognitionControlService : Service() {
     @Inject
     @FloatingButtonStatusHolder
     internal lateinit var floatingButtonStatusHolder: MutableRecognitionStatusHolder
+
+    @Inject
+    @CarStatusHolder
+    internal lateinit var carStatusHolder: MutableRecognitionStatusHolder
 
     @Inject
     lateinit var trackRepository: TrackRepository
@@ -374,6 +379,7 @@ class RecognitionControlService : Service() {
                         screenStatusHolder.updateStatus(status)
                         widgetStatusHolder.updateStatus(status)
                         floatingButtonStatusHolder.updateStatus(status)
+                        carStatusHolder.updateStatus(status)
                         requestWidgetsUpdate()
                         requestQuickTileUpdate()
                         serviceNotificationHelper.notifyListeningStatus(status.extraTime)
@@ -387,6 +393,10 @@ class RecognitionControlService : Service() {
                             prepareTrackImages(recognitionResult.track)
                         }
                         val preferences = preferencesRepository.userPreferencesFlow.first()
+                        // Android Auto keeps showing the result while the car is connected
+                        if (!carStatusHolder.updateStatusIfObserving(status)) {
+                            carStatusHolder.updateStatus(RecognitionStatus.Ready)
+                        }
                         val isScreenUpdated = screenStatusHolder.updateStatusIfObserving(status)
                         if (isScreenUpdated) {
                             floatingButtonStatusHolder.updateStatus(RecognitionStatus.Ready)
@@ -495,6 +505,7 @@ class RecognitionControlService : Service() {
             screenStatusHolder.updateStatus(RecognitionStatus.Ready)
             widgetStatusHolder.updateStatus(RecognitionStatus.Ready)
             floatingButtonStatusHolder.updateStatus(RecognitionStatus.Ready)
+            carStatusHolder.updateStatus(RecognitionStatus.Ready)
             requestWidgetsUpdate()
             requestQuickTileUpdate()
 

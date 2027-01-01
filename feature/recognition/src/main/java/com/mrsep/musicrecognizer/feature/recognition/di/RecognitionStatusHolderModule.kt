@@ -47,6 +47,17 @@ internal interface RecognitionStatusHolderModule {
     @Binds
     fun bindFloatingButtonHolder(@FloatingButtonStatusHolder impl: MutableRecognitionStatusHolder):
             RecognitionStatusHolder
+
+    @CarStatusHolder
+    @Binds
+    @Singleton
+    fun bindCarMutableHolder(impl: RecognitionStatusHolderImpl):
+            MutableRecognitionStatusHolder
+
+    @CarStatusHolder
+    @Binds
+    fun bindCarHolder(@CarStatusHolder impl: MutableRecognitionStatusHolder):
+            RecognitionStatusHolder
 }
 
 @Retention(AnnotationRetention.BINARY)
@@ -60,3 +71,8 @@ internal annotation class WidgetStatusHolder
 @Retention(AnnotationRetention.BINARY)
 @Qualifier
 internal annotation class FloatingButtonStatusHolder
+
+/** Status shown by Android Auto through the car media browser service. */
+@Retention(AnnotationRetention.BINARY)
+@Qualifier
+internal annotation class CarStatusHolder
