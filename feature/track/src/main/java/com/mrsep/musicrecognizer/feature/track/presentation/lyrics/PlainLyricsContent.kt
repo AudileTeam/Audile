@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mrsep.musicrecognizer.core.domain.preferences.LyricsStyle
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.components.rememberMultiSelectionState
 import com.mrsep.musicrecognizer.core.ui.util.copyTextToClipboard
 import com.mrsep.musicrecognizer.core.ui.util.shareText
@@ -59,6 +60,7 @@ internal fun PlainLyricsContent(
     lyrics: String,
     title: String,
     artist: String,
+    artistFirst: Boolean,
     artworkThumbUrl: String?,
     artworkUrl: String?,
     trackDuration: Duration?,
@@ -143,7 +145,7 @@ internal fun PlainLyricsContent(
                             body = lines.joinLines(multiSelectionState.getSelected())
                         )
                     } else {
-                        val trackInfo = "$title - $artist"
+                        val trackInfo = formatTitleAndArtist(title, artist, artistFirst)
                         context.shareText(
                             subject = trackInfo,
                             body = "$trackInfo\n\n$lyrics"

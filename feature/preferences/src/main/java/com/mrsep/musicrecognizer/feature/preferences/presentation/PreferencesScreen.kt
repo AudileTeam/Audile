@@ -301,6 +301,14 @@ internal fun PreferencesScreen(
                                 onDismissClick = { showLyricsSourcesDialog = false }
                             )
                         }
+                        PreferenceSwitchItem(
+                            title = stringResource(StringsR.string.pref_title_artist_first),
+                            subtitle = stringResource(StringsR.string.pref_subtitle_artist_first),
+                            checked = uiState.preferences.artistFirstInTrackInfo,
+                            onClick = {
+                                viewModel.setArtistFirstInTrackInfo(!uiState.preferences.artistFirstInTrackInfo)
+                            },
+                        )
                     }
                     HorizontalDivider(modifier = Modifier.alpha(0.2f))
                     Spacer(Modifier.height(16.dp))

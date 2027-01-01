@@ -24,6 +24,7 @@ import com.mrsep.musicrecognizer.core.strings.R as StringsR
 @Composable
 internal fun ShareBottomSheet(
     track: TrackUi,
+    artistFirst: Boolean,
     sheetState: SheetState,
     onDismissRequest: () -> Unit,
     onShareClick: (String) -> Unit,
@@ -45,8 +46,13 @@ internal fun ShareBottomSheet(
         var lyricsSelected by rememberSaveable(track.lyrics) { mutableStateOf(false) }
 
         fun buildStringToShare() = buildString {
-            if (titleSelected) append(track.title)
-            if (artistSelected) if (isNotBlank()) append(" - ${track.artist}") else append(track.artist)
+            val titleAndArtist = listOf(
+                titleSelected to track.title,
+                artistSelected to track.artist,
+            ).let { if (artistFirst) it.reversed() else it }
+            titleAndArtist.forEach { (selected, value) ->
+                if (selected) if (isNotBlank()) append(" - $value") else append(value)
+            }
             if (albumSelected && track.album != null) {
                 if (isNotBlank()) append(" - ${track.album}") else append(track.album)
             }
@@ -86,16 +92,27 @@ internal fun ShareBottomSheet(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                 ) {
-                    FilterChip(
-                        selected = titleSelected,
-                        onClick = { titleSelected = !titleSelected },
-                        label = { Text(text = stringResource(StringsR.string.title)) }
-                    )
-                    FilterChip(
-                        selected = artistSelected,
-                        onClick = { artistSelected = !artistSelected },
-                        label = { Text(text = stringResource(StringsR.string.artist)) }
-                    )
+                    val titleChip = @Composable {
+                        FilterChip(
+                            selected = titleSelected,
+                            onClick = { titleSelected = !titleSelected },
+                            label = { Text(text = stringResource(StringsR.string.title)) }
+                        )
+                    }
+                    val artistChip = @Composable {
+                        FilterChip(
+                            selected = artistSelected,
+                            onClick = { artistSelected = !artistSelected },
+                            label = { Text(text = stringResource(StringsR.string.artist)) }
+                        )
+                    }
+                    if (artistFirst) {
+                        artistChip()
+                        titleChip()
+                    } else {
+                        titleChip()
+                        artistChip()
+                    }
                     track.album?.let {
                         FilterChip(
                             selected = albumSelected,

@@ -164,6 +164,10 @@ internal class PreferencesRepositoryImpl @Inject constructor(
         safeWriter { showCreationDateInQueue = value }
     }
 
+    override suspend fun setArtistFirstInTrackInfo(value: Boolean) {
+        safeWriter { artistFirstInTrackInfo = value }
+    }
+
     override suspend fun setThemeMode(value: ThemeMode) {
         safeWriter { themeMode = value.toProto() }
     }

@@ -6,9 +6,11 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
+import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.recognition.AutoRecognitionInteractor
 import com.mrsep.musicrecognizer.core.domain.recognition.model.AutoRecognitionState
 import com.mrsep.musicrecognizer.core.domain.track.TrackRepository
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +37,9 @@ class AutoRecognitionTileService : TileService() {
 
     @Inject
     lateinit var trackRepository: TrackRepository
+
+    @Inject
+    lateinit var preferencesRepository: PreferencesRepository
 
     override fun onDestroy() {
         super.onDestroy()
@@ -109,7 +114,8 @@ class AutoRecognitionTileService : TileService() {
     private suspend fun nowPlayingSubtitle(trackId: String): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
         val track = trackRepository.getTrackFlow(trackId).first() ?: return null
-        return "${track.title} - ${track.artist}"
+        val artistFirst = preferencesRepository.userPreferencesFlow.first().artistFirstInTrackInfo
+        return track.formatTitleAndArtist(artistFirst)
     }
 
     companion object {

@@ -157,6 +157,12 @@ internal class PreferencesViewModel @Inject constructor(
             preferencesRepository.setRecognizeOnStartup(value)
         }
     }
+
+    fun setArtistFirstInTrackInfo(value: Boolean) {
+        viewModelScope.launch {
+            preferencesRepository.setArtistFirstInTrackInfo(value)
+        }
+    }
 }
 
 @Immutable

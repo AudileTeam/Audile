@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.util.copyTextToClipboard
 import com.mrsep.musicrecognizer.core.strings.R as StringsR
 
@@ -23,6 +24,7 @@ import com.mrsep.musicrecognizer.core.strings.R as StringsR
 internal fun TrackInfoColumn(
     title: String,
     artist: String,
+    artistFirst: Boolean,
     album: String?,
     year: String?,
     modifier: Modifier = Modifier
@@ -41,7 +43,9 @@ internal fun TrackInfoColumn(
                 } else {
                     stringResource(StringsR.string.show_more)
                 },
-                onLongClick = { context.copyTextToClipboard("$title - $artist") },
+                onLongClick = {
+                    context.copyTextToClipboard(formatTitleAndArtist(title, artist, artistFirst))
+                },
                 onLongClickLabel = stringResource(StringsR.string.copy),
             )
     ) {

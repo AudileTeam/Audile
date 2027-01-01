@@ -46,7 +46,8 @@ internal class FloatingWindowSharedModel(
                 mainButtonLongPressAudioCaptureMode = it.mainButtonLongPressAudioCaptureMode,
                 lastUsedAudioCaptureMode = it.lastUsedAudioCaptureMode,
                 useAltDeviceSoundSource = it.useAltDeviceSoundSource,
-                hapticFeedback = it.hapticFeedback
+                hapticFeedback = it.hapticFeedback,
+                artistFirstInTrackInfo = it.artistFirstInTrackInfo,
             )
         }
         .distinctUntilChanged()
@@ -129,6 +130,7 @@ internal data class FloatingWindowUserPreferences(
     val lastUsedAudioCaptureMode: AudioCaptureMode,
     val useAltDeviceSoundSource: Boolean,
     val hapticFeedback: HapticFeedback,
+    val artistFirstInTrackInfo: Boolean,
 )
 
 internal data class FloatingWindowUiState(

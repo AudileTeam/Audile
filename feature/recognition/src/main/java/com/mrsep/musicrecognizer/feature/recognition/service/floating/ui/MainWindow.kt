@@ -53,6 +53,7 @@ import coil3.compose.AsyncImage
 import com.materialkolor.PaletteStyle
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.ui.components.VinylRotating
 import com.mrsep.musicrecognizer.core.ui.theme.MusicRecognizerTheme
 import com.mrsep.musicrecognizer.core.ui.theme.SwitchingMusicRecognizerTheme
@@ -259,9 +260,10 @@ internal fun MainWindow(
                         is RecognitionStatus.Done -> when (val result = status.result) {
                             is RecognitionResult.Success -> {
                                 {
-                                    with(result.track) {
-                                        context.copyTextToClipboard("$title - $artist")
-                                    }
+                                    val artistFirst = preferences?.artistFirstInTrackInfo ?: false
+                                    context.copyTextToClipboard(
+                                        result.track.formatTitleAndArtist(artistFirst)
+                                    )
                                 }
                             }
                             else -> null

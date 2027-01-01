@@ -144,6 +144,7 @@ internal fun UserPreferencesProto.toDomain() = UserPreferences(
     useGridForRecognitionQueue = useGridForRecognitionQueue,
     showRecognitionDateInLibrary = showRecognitionDateInLibrary,
     showCreationDateInQueue = showCreationDateInQueue,
+    artistFirstInTrackInfo = artistFirstInTrackInfo,
     themeMode = when (themeMode) {
         UserPreferencesProto.ThemeModeProto.FOLLOW_SYSTEM -> ThemeMode.FollowSystem
         UserPreferencesProto.ThemeModeProto.ALWAYS_LIGHT -> ThemeMode.AlwaysLight

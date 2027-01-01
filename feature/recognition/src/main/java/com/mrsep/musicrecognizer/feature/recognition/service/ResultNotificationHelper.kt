@@ -16,15 +16,18 @@ import android.service.notification.StatusBarNotification
 import androidx.core.app.ActivityCompat.checkSelfPermission
 import androidx.core.app.NotificationCompat
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
+import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.domain.recognition.ResultNotificationManager
 import com.mrsep.musicrecognizer.core.domain.recognition.model.EnqueuedRecognition
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionTask
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RemoteRecognitionResult
 import com.mrsep.musicrecognizer.core.domain.track.model.Track
+import com.mrsep.musicrecognizer.core.domain.track.model.formatTitleAndArtist
 import com.mrsep.musicrecognizer.core.common.DeeplinkRouter
 import com.mrsep.musicrecognizer.feature.recognition.service.ext.cachedNotificationArtwork
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.first
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -37,6 +40,7 @@ import com.mrsep.musicrecognizer.core.ui.R as UiR
 class ResultNotificationHelper @Inject constructor(
     @ApplicationContext private val appContext: Context,
     private val deeplinkRouter: DeeplinkRouter,
+    private val preferencesRepository: PreferencesRepository,
 ) : ResultNotificationManager {
 
     private val notificationManager = appContext
@@ -170,7 +174,7 @@ class ResultNotificationHelper @Inject constructor(
             else -> return
         }
         val contentTitle = appContext.getString(StringsR.string.notification_title_match_found)
-        val contentText = "${track.title} - ${track.artist}"
+        val contentText = track.getSharedBody()
         val channelId = NOTIFICATION_CHANNEL_ID_DEFERRED_RESULT
         val groupKey = groupKeyForChannel(channelId)
         val notificationTag = track.id
@@ -551,7 +555,10 @@ class ResultNotificationHelper @Inject constructor(
         else -> error("Unknown group key")
     }
 
-    private fun Track.getSharedBody() = "$title - $artist"
+    private suspend fun Track.getSharedBody(): String {
+        val artistFirst = preferencesRepository.userPreferencesFlow.first().artistFirstInTrackInfo
+        return formatTitleAndArtist(artistFirst)
+    }
 
     companion object {
         private const val NOTIFICATION_ID_BACKGROUND_RESULT = 2

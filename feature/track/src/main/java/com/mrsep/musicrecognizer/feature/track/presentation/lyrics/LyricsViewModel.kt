@@ -60,6 +60,7 @@ internal class LyricsViewModel @AssistedInject constructor(
                 artworkBasedThemeEnabled = preferences.artworkBasedThemeEnabled,
                 themeMode = preferences.themeMode,
                 usePureBlackForDarkTheme = preferences.usePureBlackForDarkTheme,
+                artistFirstInTrackInfo = preferences.artistFirstInTrackInfo,
                 isTrackViewed = track.properties.isViewed,
             )
         } ?: LyricsUiState.LyricsNotFound
@@ -114,6 +115,7 @@ internal sealed class LyricsUiState {
         val artworkBasedThemeEnabled: Boolean,
         val themeMode: ThemeMode,
         val usePureBlackForDarkTheme: Boolean,
+        val artistFirstInTrackInfo: Boolean,
         val isTrackViewed: Boolean,
     ) : LyricsUiState()
 }

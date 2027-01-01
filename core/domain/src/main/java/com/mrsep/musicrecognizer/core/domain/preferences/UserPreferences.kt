@@ -30,6 +30,7 @@ data class UserPreferences(
     val useGridForRecognitionQueue: Boolean,
     val showRecognitionDateInLibrary: Boolean,
     val showCreationDateInQueue: Boolean,
+    val artistFirstInTrackInfo: Boolean,
     val themeMode: ThemeMode,
     val usePureBlackForDarkTheme: Boolean,
     val autoBackup: AutoBackupPreferences,
