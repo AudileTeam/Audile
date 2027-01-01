@@ -412,4 +412,5 @@
     <string name="pref_subtitle_no_lyrics_sources">Ninguno</string>
     <string name="about_pref_title_translations">Traducciones</string>
     <string name="about_pref_subtitle_translations">Ayude a traducir la app a tu idioma</string>
+    <string name="track_info_title_release_date">Fecha lanzamiento:</string>
 </resources>

@@ -416,4 +416,5 @@
     <string name="pref_subtitle_no_lyrics_sources">Немає</string>
     <string name="about_pref_title_translations">Переклади</string>
     <string name="about_pref_subtitle_translations">Допоможіть перекласти застосунок вашою мовою</string>
+    <string name="track_info_title_release_date">Дата випуску:</string>
 </resources>

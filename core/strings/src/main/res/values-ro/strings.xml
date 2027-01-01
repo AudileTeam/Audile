@@ -412,4 +412,5 @@
     <string name="lyrics_sources_dialog_title">Surse pentru versuri</string>
     <string name="lyrics_sources_dialog_message">Sursele activate sunt căutate în această ordine până când se găsesc primele versuri</string>
     <string name="pref_subtitle_no_lyrics_sources">Nimic</string>
+    <string name="track_info_title_release_date">Data lansării:</string>
 </resources>
