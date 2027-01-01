@@ -64,10 +64,10 @@
     <string name="result_message_recognition_saved">حُفِظت عينة الصوت، ويمكنك تشغيل خاصية التعرّف إليها يدويًّا وقتما تشاء</string>
     <string name="result_title_recognition_scheduled">حُدِّد موعدٌ للتعرّف</string>
     <string name="result_message_recognition_scheduled">حُفِظت عينة الصوت، وعندما يعود اتصالك بالإنترنت، سيحاول التطبيق التعرّف إلى هذه الأغنية</string>
-    <string name="result_title_recording_error">خطأ في التسجيل</string>
-    <string name="result_message_recording_error">حدث خطأ أثناء تسجيل الصوت</string>
+    <string name="result_title_recording_error">خطأٌ في التسجيل</string>
+    <string name="result_message_recording_error">حدث خطأٌ في أثناء تسجيل الصوت</string>
     <string name="result_title_bad_network_response">فشل طلب الشبكة</string>
-    <string name="result_message_bad_network_response">حدث خطأ أثناء طلب الإنترنت</string>
+    <string name="result_message_bad_network_response">حدث خطأٌ في أثناء طلب الإنترنت</string>
     <string name="result_title_auth_error">خطأ في المصادقة</string>
     <string name="result_message_auth_error">يرجى التحقق من بيانات اعتمادك لخدمة التعرف المحددة والمحاولة مرة أخرى</string>
     <string name="result_title_service_usage_limited">استخدام الخدمة محدود</string>
